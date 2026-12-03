@@ -32,13 +32,17 @@
    un ancestro. Antes estas reglas dependían de un contenedor con el atributo;
    al mudarse a un componente compartido el atributo viaja con el glifo. */
 .romanMajor[data-harmonic='stable'],
-.romanMinor[data-harmonic='stable'] { color: var(--diatonic-stable); }
+.romanMinor[data-harmonic='stable'],
+.romanDim[data-harmonic='stable'] { color: var(--diatonic-stable); }
 
+/* El ii° de la menor es medio: sin .romanDim aquí salía gris (reunión 2/12/26, #40). */
 .romanMajor[data-harmonic='medium'],
-.romanMinor[data-harmonic='medium'] { color: var(--diatonic-medium); }
+.romanMinor[data-harmonic='medium'],
+.romanDim[data-harmonic='medium'] { color: var(--diatonic-medium); }
 
 .romanMajor[data-harmonic='mediumTense'],
-.romanMinor[data-harmonic='mediumTense'] { color: var(--diatonic-medium-tense); }
+.romanMinor[data-harmonic='mediumTense'],
+.romanDim[data-harmonic='mediumTense'] { color: var(--diatonic-medium-tense); }
 
 .romanMajor[data-harmonic='tense'],
 .romanMinor[data-harmonic='tense'],

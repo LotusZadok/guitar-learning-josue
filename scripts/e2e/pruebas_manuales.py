@@ -481,10 +481,41 @@ def prueba_aleman_h(b):
     p.cerrar()
 
 
+
+MEDIR_TABLA = """id => {
+  const t = document.querySelector('#' + id + ' [class*=tableWrap] table');
+  const desbordadas = [...t.querySelectorAll('td, th')].filter(c => c.scrollWidth > c.clientWidth + 1).length;
+  return [Math.round(t.getBoundingClientRect().width), desbordadas];
+}"""
+
+
+def prueba_tabla_grados(b):
+    """Reunión 2/12, #40 y #41: el ii° de la menor tiene color y la tabla de grados mide lo mismo en toda tonalidad."""
+    p = Pagina(b, 't4', tonic='A')
+    ii = p.seccion('s-t3-escala-menor').locator('[class*=romanDim]', has_text=re.compile(r'^ii°$')).first
+    gris = ii.evaluate("e => { const x = document.createElement('span'); x.style.color = 'var(--text-body)'; e.after(x); const c = getComputedStyle(x).color; x.remove(); return c; }")
+    color = ii.evaluate('e => getComputedStyle(e).color')
+    check('§4.2 La: el ii° tiene color de rol, no gris', color != gris, f'{color} (gris {gris})')
+    p.cerrar()
+    for ancho in (1400, 390):
+        for seccion in ('s-t3-escala-menor', 's-t4-armonica'):
+            medidas = {}
+            for tonica in ('G', 'A', 'F#', 'C#', 'Db', 'Gb'):
+                p = Pagina(b, 't4', tonic=tonica)
+                p.pg.set_viewport_size({'width': ancho, 'height': 900})
+                p.esperar(300)
+                medidas[tonica] = p.pg.evaluate(MEDIR_TABLA, seccion)
+                p.cerrar()
+            anchos = {m[0] for m in medidas.values()}
+            check(f'{seccion} a {ancho}px: mismo ancho en Sol, La, Fa♯, Do♯, Re♭ y Sol♭, sin celdas desbordadas',
+                  len(anchos) == 1 and all(m[1] == 0 for m in medidas.values()), str(medidas))
+
+
 PRUEBAS = {'lab': prueba_lab, 'sus': prueba_sus, 'compas': prueba_compas, 'tempo': prueba_tempo, 'constructor': prueba_constructor, 't1': prueba_t1,
            'resumen': prueba_resumen_acordes, 'tritono': prueba_tritono, 'conduccion': prueba_conduccion,
            'navegacion': prueba_navegacion, 'grafias': prueba_grafias,
-           'textos53': prueba_textos_53, 'aleman_h': prueba_aleman_h}
+           'textos53': prueba_textos_53, 'aleman_h': prueba_aleman_h,
+           'tabla_grados': prueba_tabla_grados}
 
 if __name__ == '__main__':
     elegidas = [a for a in sys.argv[1:] if a != '--oir'] or list(PRUEBAS)

@@ -468,6 +468,10 @@ Esta sección lista deudas que las auditorías y pasadas de resolución identifi
 
 Esta sub-sección lista deudas que **sí** fueron resueltas. Útil para no reabrirlas y para entender el camino de la doctrina.
 
+**Ola 7 de la reunión del 2/12 (2026-12-02): tabla de grados, ii° con color y ancho estándar (#40, #41):**
+- ✓ `.romanDim` toma el color de todos los roles, no solo `tense`: el ii° de la menor (rol medio) salía gris en `GradosArmonicos`, el banco y la grilla. Usa `--diatonic-medium`, el mismo token del ii mayor; no es `--amber` (Amber-Means-Sounding intacta).
+- ✓ La tabla de `GradosArmonicos` (2.6, 3.4, 4.2, 4.4) usa `table-layout: fixed` con `min-width: 840px`. Mide lo mismo en toda tonalidad; antes crecía con Fa♯ o La y solo ahí aparecía la barra. Bajo 840px se desplaza igual en todas. Prueba `tabla_grados` a 1400px y 390px.
+
 **Ola 6 de la reunión del 2/12 (2026-12-02): en alemán el Si es H (#31):**
 - ✓ El círculo de tríadas de §1.6 (`TriadNode`, `MasterTriad`, `TriadsSection`) pasa la letra por `formatNote`. En `de.json`, la secuencia de sostenidos termina en H (`t1.s08.sequence`, `t1.s08.tip`), las tónicas con sostenidos dicen H (`t2.s45.observations.0`) y el vii° se cifra H° (`t2.s49.intro_prose`). La B que en alemán es Si♭ (orden de bemoles, Sol menor = G B D) se queda. Pruebas `verify:notacion` y `aleman_h`.
 
