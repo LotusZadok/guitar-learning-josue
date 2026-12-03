@@ -6,6 +6,7 @@ import {
   aAscii,
   chordSpelled,
   formatNote,
+  intervalLabel,
   letrasDeTriada,
   otrasGrafias,
   pasoSemitonos,
@@ -90,15 +91,9 @@ function buildPasoSemitonos(
   const grafia = llegada.notas[0];
   // El nombre del intervalo sigue a la selección del árbol: 3m/3M, 5d/5J.
   const nombreES: Record<number, string> = { 3: '3m', 4: '3M', 6: '5d', 7: '5J' };
-  const nombreDE: Record<number, string> = {
-    3: 'kl. Terz',
-    4: 'gr. Terz',
-    6: 'verm. Quinte',
-    7: 'r. Quinte',
-  };
   const prefix =
     locale === 'de'
-      ? `Halbtöne bis zur ${nombreDE[llegada.semis]}:`
+      ? `Halbtöne bis zur ${intervalLabel(nombreES[llegada.semis], 'de')}:`
       : `Semitonos hasta la ${nombreES[llegada.semis]}:`;
 
   // La aclaración aparece cuando el círculo ofrece otra grafía en la llegada:

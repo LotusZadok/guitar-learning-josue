@@ -468,6 +468,9 @@ Esta sección lista deudas que las auditorías y pasadas de resolución identifi
 
 Esta sub-sección lista deudas que **sí** fueron resueltas. Útil para no reabrirlas y para entender el camino de la doctrina.
 
+**Ola 11 de la reunión del 2/12 (2026-12-02): alemán, textos y formatos (#1, #28, #33, #34, #36):**
+- ✓ (a) Contenido en `de.json`: el vi es "Submediante"; los consejos de §1.8 y §2.6 ya no cuentan "14" tonalidades, como en español; §1.1 deja de hablar de los nombres en español ("mittleres C"); donde el español escribe 3M o 5J, el alemán escribe 3G, 3K, 5R y 5V (§1.7, §1.8, `t3.s312.builder_intro` y el paso 2 de §1.7, que ahora usa `intervalLabel`). La prosa con palabras ("große Terz") se queda, como "tercera mayor" en español. Orden número-calidad (5R) sin cambio hasta N2 (D11). (b) UI: en alemán §1.1 quita el solfeo de afuera del círculo, y la tríada maestra rotula los ordinales con punto (`ROLE_LABELS_DE`: 3., 5., 7.). `LABELS_DE` de §1.6 (Terz, Quinte) no se tocó: el español también usa palabras ahí y es candidato del pedido bloqueado #32. Pruebas en `verify:notacion` y `aleman_textos` (e2e).
+
 **Ola 9 de la reunión del 2/12 (2026-12-02): en alemán, las notas con símbolo en pantalla (#15, #60):**
 - ✓ `formatNote(…, 'de')` y `NOTE_DE` dan letra + símbolo (C♯, E♭, H; Si♭ = B, D9). Los nombres Cis, Es, Des pasan a `nombreNota`, que ya era el nombre hablado. Por decisión de Sebastián se cambia todo lo que se ve (selector de tónica, fichas, círculos, árboles, procesos de T2), no solo los 5 consumidores del plan; por eso se cambió `formatNote` en vez de crear una función aparte, como decía D9. La prosa del método en `de.json` ("Fis Cis Gis") no se toca. Pruebas en `verify:notacion` y `aleman_simbolos` (e2e).
 

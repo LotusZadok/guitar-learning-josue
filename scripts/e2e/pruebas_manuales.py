@@ -597,13 +597,28 @@ def prueba_aleman_simbolos(b):
     p.cerrar()
 
 
+def prueba_aleman_textos(b):
+    """Reunión 2/12, #1, #28, #33, #34: §1.1 sin solfeo, ordinales con punto e intervalos con número en alemán."""
+    p = Pagina(b, 't1', tonic='C', idioma='de')
+    notas = p.seccion('s-notas').inner_text()
+    check('§1.1 (de): sin Do Re Mi', not re.search(r'\b(Do|Re|Mi|Fa|Sol|La|Si)\b', notas), notas[:120].replace(chr(10), ' '))
+    roles = [r.inner_text().strip() for r in p.seccion('s-triadas').locator('[class*=chainRole]').all()]
+    check('§1.6 (de): la tríada maestra rotula T 3. 5. 7.', roles[:4] == ['T', '3.', '5.', '7.'], str(roles[:7]))
+    acordes = p.seccion('s-acordes').inner_text()
+    check('§1.7 (de): el acorde mayor es T + 3G + 5R', 'T + 3G + 5R' in acordes and 'gr. Terz' not in acordes)
+    p.cerrar()
+    p = Pagina(b, 't2', idioma='de')
+    check('§2.6 (de): el vi es Submediante', 'Submediante' in p.seccion('s-t2-grados').inner_text())
+    p.cerrar()
+
+
 PRUEBAS = {'lab': prueba_lab, 'sus': prueba_sus, 'compas': prueba_compas, 'tempo': prueba_tempo, 'constructor': prueba_constructor, 't1': prueba_t1,
            'resumen': prueba_resumen_acordes, 'tritono': prueba_tritono, 'conduccion': prueba_conduccion,
            'navegacion': prueba_navegacion, 'grafias': prueba_grafias,
            'textos53': prueba_textos_53, 'aleman_h': prueba_aleman_h,
            'tabla_grados': prueba_tabla_grados, 'i7_menor': prueba_i7_menor, 'mayor_sin_m': prueba_mayor_sin_m,
            'simbolos_dim': prueba_simbolos_dim, 'dim7': prueba_dim7,
-           'aleman_simbolos': prueba_aleman_simbolos}
+           'aleman_simbolos': prueba_aleman_simbolos, 'aleman_textos': prueba_aleman_textos}
 
 if __name__ == '__main__':
     elegidas = [a for a in sys.argv[1:] if a != '--oir'] or list(PRUEBAS)

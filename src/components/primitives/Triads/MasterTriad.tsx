@@ -4,7 +4,7 @@ import { useAudioEngine, stopAllNotes } from '../../../hooks/useAudioEngine';
 import { useUIStore } from '../../../stores/useUIStore';
 import { NATURALS, NOTE_COLORS, NOTE_ES, NOTE_DE } from '../../../data/notes';
 import { formatNote, pitchClass } from '../../../utils/noteCalculations';
-import { ROLE_LABELS } from '../../../data/triads';
+import { ROLE_LABELS, ROLE_LABELS_DE } from '../../../data/triads';
 import type { NaturalNote } from '../../../types/music';
 import styles from './Triads.module.css';
 
@@ -20,6 +20,7 @@ function naturalFromTonic(tonic: string): NaturalNote {
 export default function MasterTriad() {
   const { i18n } = useTranslation();
   const isDe = i18n.language === 'de';
+  const roleLabels = isDe ? ROLE_LABELS_DE : ROLE_LABELS;
   const tonic = useUIStore((s) => s.tonic);
   const root = naturalFromTonic(tonic);
   const { playNote } = useAudioEngine();
@@ -60,7 +61,7 @@ export default function MasterTriad() {
       </h3>
       <p className={styles.masterIntro}>
         {isDe
-          ? 'Wähle einen Grundton. Die Kette stapelt diatonische Terzen im Kreis: T → 3 → 5 → 7 → 9 → 11 → 13 → wiederholt.'
+          ? 'Wähle einen Grundton. Die Kette stapelt diatonische Terzen im Kreis: T → 3. → 5. → 7. → 9. → 11. → 13. → wiederholt.'
           : 'Selecciona una nota raíz. La cadena apila terceras diatónicas en ciclo: T → 3ra → 5ta → 7ma → 9na → 11na → 13na → repite.'}
       </p>
       <div className={styles.chain}>
@@ -76,7 +77,7 @@ export default function MasterTriad() {
                 onClick={() => playChainNote(octave, note)}
                 tabIndex={0}
                 role="button"
-                aria-label={isDe ? `Ton ${NOTE_DE[note]} in Position ${ROLE_LABELS[roleIdx]}` : `Nota ${NOTE_ES[note]} en posición ${ROLE_LABELS[roleIdx]}`}
+                aria-label={isDe ? `Ton ${NOTE_DE[note]} in Position ${roleLabels[roleIdx]}` : `Nota ${NOTE_ES[note]} en posición ${roleLabels[roleIdx]}`}
                 onFocus={() => playChainNote(octave, note)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
@@ -96,7 +97,7 @@ export default function MasterTriad() {
                 </div>
                 <span className={styles.chainLabel}>{isDe ? NOTE_DE[note] : NOTE_ES[note]}</span>
                 <span className={`${styles.chainRole} ${roleIdx === 0 ? styles.chainRoleTonic : ''}`}>
-                  {ROLE_LABELS[roleIdx]}
+                  {roleLabels[roleIdx]}
                 </span>
               </div>
             </span>

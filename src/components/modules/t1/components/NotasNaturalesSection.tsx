@@ -13,7 +13,9 @@ const NATURALES_TABLA_EN = ['C', 'D', 'E', 'F', 'G', 'A', 'B'] as const;
 const CX = 140, CY = 140, R = 100;
 
 function NaturalesCirculo() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  // En alemán no se solfea: las notas ya se llaman C D E F G A H (reunión 2/12/26, #28).
+  const conSolfeo = i18n.language !== 'de';
   return (
     <svg className={styles.circle} viewBox="0 0 280 280" role="img" aria-label={t("t1.s01.circle_aria")}>
       <circle cx={CX} cy={CY} r={R + 14} fill="none" stroke="var(--rule)" strokeWidth={0.5} />
@@ -30,16 +32,18 @@ function NaturalesCirculo() {
                 <NoteToken note={note as NoteSpelling} />
               </div>
             </foreignObject>
-            <text
-              x={labelX}
-              y={labelY}
-              textAnchor="middle"
-              dominantBaseline="middle"
-              style={{ fill: 'var(--muted)' }}
-              fontSize={10}
-            >
-              {NATURALES_TABLA_ES[i]}
-            </text>
+            {conSolfeo && (
+              <text
+                x={labelX}
+                y={labelY}
+                textAnchor="middle"
+                dominantBaseline="middle"
+                style={{ fill: 'var(--muted)' }}
+                fontSize={10}
+              >
+                {NATURALES_TABLA_ES[i]}
+              </text>
+            )}
           </g>
         );
       })}

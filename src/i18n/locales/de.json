@@ -37,7 +37,7 @@
       "difference": "Der Unterschied zwischen maj7 und Dominant 7 ist nur die Septime (7G vs 7K); zwischen m7 und Dominant 7 nur die Terz (3K vs 3G). Der Dominant 7 verbindet die 3G mit der 7K, und genau diese Kombination gibt ihm seine Funktion als Dominante (wird in 3.6 behandelt). Der vierte, Moll Maj7, kombiniert umgekehrt: 3K mit 7G.",
       "caption": "Tonika und Quinte sind in allen vier Akkorden gleich. Die 3. bestimmt Dur oder Moll; die 7. bestimmt, ob die Septime groß oder klein ist.",
       "builder_title": "Konstruktor: mit Septimen",
-      "builder_intro": "Der Baum wächst: jetzt verzweigt die r. Quinte zur 7G und 7K. Halte bei der Quinte für einen Dreiklang, oder geh weiter bis zur Septime für maj7, m7, Dominant 7 oder Moll Maj7."
+      "builder_intro": "Der Baum wächst: jetzt verzweigt die 5R zur 7G und 7K. Halte bei der Quinte für einen Dreiklang, oder geh weiter bis zur Septime für maj7, m7, Dominant 7 oder Moll Maj7."
     },
     "s32": {
       "label": "3.3 · Verminderte Akkorde",
@@ -261,12 +261,12 @@
     "s01": {
       "label": "1.1 · Natürliche Töne und angelsächsische Notation",
       "title": "Natürliche Töne und angelsächsische Notation",
-      "intro": "Die 7 Töne auf Spanisch haben einen zugehörigen Buchstaben in der angelsächsischen Notation:",
+      "intro": "Die 7 Stammtöne werden mit Buchstaben bezeichnet:",
       "table": {
         "spanish": "Spanisch",
         "english": "Angelsächsisch"
       },
-      "body": "Alle Töne werden von Anfang an als gleichrangig behandelt. Das ist bewusst so: Es beschleunigt das Lernen, weil man jede Übung auf jedem Ton beginnen kann — ohne ein privilegiertes „mittleres Do\".",
+      "body": "Alle Töne werden von Anfang an als gleichrangig behandelt. Das ist bewusst so: Es beschleunigt das Lernen, weil man jede Übung auf jedem Ton beginnen kann — ohne ein privilegiertes „mittleres C\".",
       "rule": "Die 7 natürlichen Töne bilden die Grundlage von allem, was folgt.",
       "tip": "Methodentipp: die Töne laut aussprechen, im Uhrzeigersinn und gegen den Uhrzeigersinn, beginnend auf einem beliebigen Ton.",
       "circle_aria": "Die 7 Stammtöne im Kreis"
@@ -385,9 +385,9 @@
       "label": "1.7 · Akkorde",
       "title": "Akkorde",
       "intro": "Zusammenfassung von Dreiklängen und Intervallen:",
-      "major_def": "Durakkord = T + gr. Terz + r. Quinte (Tonika + große Terz + reine Quinte)",
-      "minor_def": "Mollakkord = T + kl. Terz + r. Quinte (Tonika + kleine Terz + reine Quinte)",
-      "diminished_def": "Verminderter Akkord = T + kl. Terz + verm. Quinte (Tonika + kleine Terz + verminderte Quinte)",
+      "major_def": "Durakkord = T + 3G + 5R (Tonika + große Terz + reine Quinte)",
+      "minor_def": "Mollakkord = T + 3K + 5R (Tonika + kleine Terz + reine Quinte)",
+      "diminished_def": "Verminderter Akkord = T + 3K + 5V (Tonika + kleine Terz + verminderte Quinte)",
       "comparison": "Zwischen Dur und Moll ändert sich nur die Terz; beim verminderten Akkord wird zusätzlich die Quinte um einen Halbton gesenkt.",
       "notation_title": "Schreibweise:",
       "notation_major": "Durakkord → nur der Buchstabe. {{sym}} = {{name}} Dur.",
@@ -396,9 +396,9 @@
       "procedure_title": "Verfahren zum Finden des Dur-, Moll- oder verminderten Akkords für jeden Ton:",
       "procedure": [
         "Den Dreiklang ab der Tonika aufschreiben (nur Buchstaben, natürlich).",
-        "Die Halbtöne bis zur Terz zählen ab der Tonika (gr. Terz = 4 HT oder kl. Terz = 3 HT).",
-        "Die Halbtöne bis zur Quinte zählen ab der Tonika (r. Quinte = 7 HT oder verm. Quinte = 6 HT).",
-        "Nach Qualität kombinieren: Dur (gr. Terz + r. Quinte), Moll (kl. Terz + r. Quinte), vermindert (kl. Terz + verm. Quinte)."
+        "Die Halbtöne bis zur Terz zählen ab der Tonika (3G = 4 HT oder 3K = 3 HT).",
+        "Die Halbtöne bis zur Quinte zählen ab der Tonika (5R = 7 HT oder 5V = 6 HT).",
+        "Nach Qualität kombinieren: Dur (3G + 5R), Moll (3K + 5R), vermindert (3K + 5V)."
       ],
       "process_eyebrow": "Wie er aufgebaut wird, Schritt für Schritt",
       "resumen_titulo": "Zusammenfassung",
@@ -419,7 +419,7 @@
       "bullets": [
         {
           "regla": "T natürlich",
-          "desc": "die r. Quinte ist ebenfalls natürlich.",
+          "desc": "die 5R ist ebenfalls natürlich.",
           "ejemplo": [
             { "type": "note", "value": "D" },
             { "type": "text", "value": " → " },
@@ -429,7 +429,7 @@
         },
         {
           "regla": "T mit #",
-          "desc": "die r. Quinte hat ebenfalls #.",
+          "desc": "die 5R hat ebenfalls #.",
           "ejemplo": [
             { "type": "note", "value": "F#" },
             { "type": "text", "value": " → " },
@@ -439,7 +439,7 @@
         },
         {
           "regla": "T mit b",
-          "desc": "die r. Quinte hat ebenfalls b.",
+          "desc": "die 5R hat ebenfalls b.",
           "ejemplo": [
             { "type": "note", "value": "Eb" },
             { "type": "text", "value": " → " },
@@ -451,7 +451,7 @@
       "exception_b": [
         { "type": "text", "value": "Wenn " },
         { "type": "note", "value": "B" },
-        { "type": "text", "value": " die Tonika ist, ist ihre r. Quinte " },
+        { "type": "text", "value": " die Tonika ist, ist ihre 5R " },
         { "type": "note", "value": "F#" },
         { "type": "text", "value": " (nicht " },
         { "type": "note", "value": "F" },
@@ -460,13 +460,13 @@
       "exception_bb": [
         { "type": "text", "value": "Wenn " },
         { "type": "note", "value": "Bb" },
-        { "type": "text", "value": " die Tonika ist, ist ihre r. Quinte " },
+        { "type": "text", "value": " die Tonika ist, ist ihre 5R " },
         { "type": "note", "value": "F" },
         { "type": "text", "value": " (nicht Fes)." }
       ],
       "fifths_title": "Die 12 reinen Quinten",
       "fifths_instruction": [
-        { "type": "text", "value": "Jede Zeile spielt ihre Tonika und ihre r. Quinte nacheinander ab. Die Ausnahme von " },
+        { "type": "text", "value": "Jede Zeile spielt ihre Tonika und ihre 5R nacheinander ab. Die Ausnahme von " },
         { "type": "note", "value": "B" },
         { "type": "text", "value": " → " },
         { "type": "note", "value": "F#" },
@@ -477,13 +477,13 @@
         { "type": "note", "value": "Bb" },
         { "type": "text", "value": " → " },
         { "type": "note", "value": "F" },
-        { "type": "text", "value": " (nicht Fes). Im System mit Kreuzen erscheint dieselbe r. Quinte als " },
+        { "type": "text", "value": " (nicht Fes). Im System mit Kreuzen erscheint dieselbe 5R als " },
         { "type": "note", "value": "A#" },
         { "type": "text", "value": " → Eis (enharmonisch zu " },
         { "type": "note", "value": "F" },
         { "type": "text", "value": ")." }
       ],
-      "tip": "Methodentipp: die Sequenz F C G D A E H und rückwärts B E A D G C F auswendig lernen. Sie ist das Werkzeug zum Ableiten aller Vorzeichen aller 14 Durtonarten."
+      "tip": "Methodentipp: die Sequenz F C G D A E H und rückwärts B E A D G C F auswendig lernen. Sie ist das Werkzeug zum Ableiten der Vorzeichen aller Tonarten."
     }
   },
 
@@ -575,7 +575,7 @@
         "iii": "Mediante",
         "IV": "Subdominante",
         "V": "Dominante",
-        "vi": "Superdominante",
+        "vi": "Submediante",
         "vii": "Leitton"
       },
       "degree_characters": {
@@ -592,7 +592,7 @@
       "analysis_tense": "Spannende Stufen (V, vii°): sie enthalten die 7. Stufe und die 4. Stufe (Leitton).",
       "analysis_medium": "Mittlere Stufen (ii, IV): sie haben keinen Leitton, aber die 4. Stufe (modaler Leitton).",
       "analysis_iv": "Über die IV. Stufe (wichtige Besonderheit): sie enthält die Tonika (stabilster Ton) UND die 4. Stufe (modaler Leitton). Da die 4. Stufe zur 3. Stufe tendiert (1 Halbton Abstand), ist die IV. Stufe ambivalent: mittel und spannend zugleich — sie kann direkt zu einem stabilen Akkord auflösen.",
-      "tip": "Das Muster Dur-Moll-Moll-Dur-Dur-Moll-verm. auswendig lernen: es ist identisch in allen 14 Durtonarten.",
+      "tip": "Das Muster Dur-Moll-Moll-Dur-Dur-Moll-verm. auswendig lernen: es ist identisch in jeder Durtonart.",
       "stepper": {
         "s1": "Buchstaben",
         "s2": "Mit Vorzeichen",

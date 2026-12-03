@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { formatChordSymbol, formatNote, intervalLabel, intervalMemberFromTonic, nombreNota, notaCromatica, pitchClass } from '../src/utils/noteCalculations.ts';
 import { BUILDER_17, BUILDER_312, BUILDER_32, BUILDER_33, BUILDER_34, BUILDER_43 } from '../src/components/primitives/AcordesBuilder/configs.ts';
 import { ALL, NOTE_DE } from '../src/data/notes.ts';
+import { ROLE_LABELS_DE } from '../src/data/triads.ts';
 import { check, resumen } from './verify-helpers.ts';
 
 console.log('\n· formatNote: un solo formateador (reunión 22/11/26, #8, #5; D5 letra + glifo) ·');
@@ -80,5 +81,13 @@ const de = locales[1];
 check('de: la secuencia de sostenidos termina en H', de.t1.s08.sequence, 'F C G D A E H');
 check('de: ningún texto escribe el vii° como B°', JSON.stringify(de).includes('B°'), false);
 check('de: el paso 2 de §2.6 escribe la armadura con símbolos (#15)', de.t2.s47.steps.s2_label.includes('(F♯ C♯ G♯)'), true);
+
+console.log('\n· Alemán: textos y formatos (reunión 2/12/26, #1, #28, #33, #34, #36) ·');
+check('de: el vi es Submediante (#1)', de.t2.s47.degree_names.vi, 'Submediante');
+check('de: los consejos no cuentan 14 tonalidades, como en español (#36)', [de.t2.s47.tip, de.t1.s08.tip].filter((x: string) => x.includes('14')), []);
+check('de: §1.1 no habla de los nombres en español (#28)', [de.t1.s01.intro, de.t1.s01.body].filter((x: string) => /Spanisch|Do\b/.test(x)), []);
+check('de: ordinales con punto en la tríada maestra (#33)', ROLE_LABELS_DE, ['T', '3.', '5.', '7.', '9.', '11.', '13.']);
+const abreviadas = JSON.stringify(de).match(/(gr|kl|r|verm)\. (Terz|Quinte)/g) ?? [];
+check('de: los textos escriben los intervalos con número y calidad (3G, 5R), como 3M y 5J en español (#34)', abreviadas, []);
 
 resumen();

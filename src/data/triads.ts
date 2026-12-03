@@ -11,3 +11,5 @@ export const TRIADS: Record<NaturalNote, Triad> = {
 };
 
 export const ROLE_LABELS = ['T', '3ra', '5ta', '7ma', '9na', '11na', '13na'];
+// En alemán, un número con punto ya es ordinal: 3. = dritte (reunión 2/12/26, #33).
+export const ROLE_LABELS_DE = ['T', '3.', '5.', '7.', '9.', '11.', '13.'];
