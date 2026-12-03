@@ -14,15 +14,15 @@ export const NOTE_ES: Record<ChromaticNote, NoteNameES> = {
   'F#':'Fa♯','G':'Sol','G#':'Sol♯','A':'La','A#':'La♯','B':'Si',
 };
 
-// Nomenclatura alemana (el profesor, 24/11/26): Cis, Dis… y B → H, como
-// `formatNote` en alemán. Es dato musical,
+// Notas en pantalla en alemán, como `formatNote`: letra + símbolo y B → H
+// (reunión 2/12/26, #15: el profesor prefiere C♯ a Cis en pantalla). Es dato musical,
 // no UI copy, así que vive acá junto a NOTE_ES y no en los locales (ver la
 // doctrina de lessons-learned: las tablas de notas no van a i18n).
 // Antes estaba copiada idéntica en 10 componentes, con tres nombres distintos
 // (NOTE_DE, NOTE_DE_LETTER, NOTE_DE_NAME). Los que sólo manejan letras
 // naturales indexan igual: NaturalNote es un subconjunto de ChromaticNote.
 export const NOTE_DE: Record<ChromaticNote, string> = {
-  'C':'C','C#':'Cis','D':'D','D#':'Dis','E':'E','F':'F',
-  'F#':'Fis','G':'G','G#':'Gis','A':'A','A#':'Ais','B':'H',
+  'C':'C','C#':'C♯','D':'D','D#':'D♯','E':'E','F':'F',
+  'F#':'F♯','G':'G','G#':'G♯','A':'A','A#':'A♯','B':'H',
 };
 

@@ -577,12 +577,33 @@ def prueba_dim7(b):
     p.cerrar()
 
 
+def prueba_aleman_simbolos(b):
+    """Reunión 2/12, #15 y #60: en alemán las notas se ven con símbolo (C♯, E♭), no Cis ni Es."""
+    nombre_is = re.compile(r'\b[A-H](?:is|isis)\b')
+    p = Pagina(b, 't2', tonic='C#', idioma='de')
+    opcion = p.pg.locator('#tonic-select option:checked').inner_text()
+    check('selector de tónica (de): Do♯ se lee C♯', opcion == 'C♯', opcion)
+    s = p.seccion('s-t2-sostenidos')
+    siguiente = s.get_by_role('button', name='Nächster Schritt').first
+    for _ in range(6):
+        p.tocar(siguiente, 250)
+    sostenidos = s.inner_text()
+    check('§2.3 (de): el proceso escribe la armadura con ♯ y ninguna nota con -is',
+          '♯' in sostenidos and not nombre_is.findall(sostenidos), str(nombre_is.findall(sostenidos)[:5]))
+    p.cerrar()
+    p = Pagina(b, 't1', tonic='Eb', idioma='de')
+    acordes = p.seccion('s-acordes').inner_text()
+    check('§1.7 (de): Mi♭ mayor se lee E♭ G B', 'E♭ G B' in acordes and not re.search(r'\bEs G', acordes))
+    p.cerrar()
+
+
 PRUEBAS = {'lab': prueba_lab, 'sus': prueba_sus, 'compas': prueba_compas, 'tempo': prueba_tempo, 'constructor': prueba_constructor, 't1': prueba_t1,
            'resumen': prueba_resumen_acordes, 'tritono': prueba_tritono, 'conduccion': prueba_conduccion,
            'navegacion': prueba_navegacion, 'grafias': prueba_grafias,
            'textos53': prueba_textos_53, 'aleman_h': prueba_aleman_h,
            'tabla_grados': prueba_tabla_grados, 'i7_menor': prueba_i7_menor, 'mayor_sin_m': prueba_mayor_sin_m,
-           'simbolos_dim': prueba_simbolos_dim, 'dim7': prueba_dim7}
+           'simbolos_dim': prueba_simbolos_dim, 'dim7': prueba_dim7,
+           'aleman_simbolos': prueba_aleman_simbolos}
 
 if __name__ == '__main__':
     elegidas = [a for a in sys.argv[1:] if a != '--oir'] or list(PRUEBAS)

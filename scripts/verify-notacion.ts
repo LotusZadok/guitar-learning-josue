@@ -13,14 +13,20 @@ check('es: Bbb → B♭♭, E# → E♯', [formatNote('Bbb', 'es'), formatNote('
 check('es: doble sostenido como x (D7)', formatNote('Fx', 'es'), 'Fx');
 check('de: B → H', formatNote('B', 'de'), 'H');
 check('de: Bb y B♭ → B', [formatNote('Bb', 'de'), formatNote('B♭', 'de')], ['B', 'B']);
-check('de: nombres alemanes (profesor, 24/11): C#, Eb, Ab, Db, Gb → Cis, Es, As, Des, Ges',
-  ['C#', 'Eb', 'Ab', 'Db', 'Gb', 'C'].map((n) => formatNote(n, 'de')), ['Cis', 'Es', 'As', 'Des', 'Ges', 'C']);
-check('de: B# → His, Bbb → Heses, Fx → Fisis, E# → Eis, Cb → Ces',
-  ['B#', 'Bbb', 'Fx', 'E#', 'Cb'].map((n) => formatNote(n, 'de')), ['His', 'Heses', 'Fisis', 'Eis', 'Ces']);
+// Reunión 2/12/26 (#15, #60): en pantalla, letra + símbolo también en alemán;
+// los nombres -is/-es quedan para nombreNota (voz y prosa) y el rótulo de §1.2.
+check('de: en pantalla con símbolos: C#, Eb, Ab, Db, Gb → C♯, E♭, A♭, D♭, G♭',
+  ['C#', 'Eb', 'Ab', 'Db', 'Gb', 'C'].map((n) => formatNote(n, 'de')), ['C♯', 'E♭', 'A♭', 'D♭', 'G♭', 'C']);
+check('de: B# → H♯, Bbb → H♭♭, Fx → Fx, E# → E♯, Cb → C♭',
+  ['B#', 'Bbb', 'Fx', 'E#', 'Cb'].map((n) => formatNote(n, 'de')), ['H♯', 'H♭♭', 'Fx', 'E♯', 'C♭']);
+check('de: nombreNota conserva los nombres alemanes (profesor, 24/11): Cis, Es, As, Des, Ges',
+  ['C#', 'Eb', 'Ab', 'Db', 'Gb', 'C'].map((n) => nombreNota(n, 'de')), ['Cis', 'Es', 'As', 'Des', 'Ges', 'C']);
+check('de: nombreNota de B#, Bbb, Fx, E#, Cb → His, Heses, Fisis, Eis, Ces',
+  ['B#', 'Bbb', 'Fx', 'E#', 'Cb'].map((n) => nombreNota(n, 'de')), ['His', 'Heses', 'Fisis', 'Eis', 'Ces']);
 check('es: formatear lo ya formateado no cambia nada',
   ['C', 'F#', 'Bb', 'Bbb', 'E#', 'Fx'].filter((n) => formatNote(formatNote(n, 'es'), 'es') !== formatNote(n, 'es')), []);
 check('es: la altura no cambia', ['F#', 'Bb', 'Bbb', 'E#', 'Cb'].filter((n) => pitchClass(formatNote(n, 'es')) !== pitchClass(n)), []);
-check('de: Mi♭ mayor se nombra Es, nunca Dis', formatNote('Eb', 'de'), 'Es');
+check('de: Mi♭ mayor se nombra Es, nunca Dis', nombreNota('Eb', 'de'), 'Es');
 check('NOTE_DE coincide con formatNote en las 12 notas', ALL.filter((c) => NOTE_DE[c] !== formatNote(c, 'de')), []);
 
 console.log('\n· formatChordSymbol: cifrados en T2 a T5 (reunión 22/11/26, #8, #5) ·');
@@ -73,5 +79,6 @@ check('de: la tríada de Sol es G-H-D', ['G', 'B', 'D'].map((n) => formatNote(n,
 const de = locales[1];
 check('de: la secuencia de sostenidos termina en H', de.t1.s08.sequence, 'F C G D A E H');
 check('de: ningún texto escribe el vii° como B°', JSON.stringify(de).includes('B°'), false);
+check('de: el paso 2 de §2.6 escribe la armadura con símbolos (#15)', de.t2.s47.steps.s2_label.includes('(F♯ C♯ G♯)'), true);
 
 resumen();

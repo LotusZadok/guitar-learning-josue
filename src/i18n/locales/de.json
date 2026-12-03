@@ -557,7 +557,7 @@
       "instruction": "Wechsle den Schritt mit den Tasten 01, 02 und 03. In 03 Qualitäten tippe auf einen Akkord, um ihn zu hören.",
       "steps": {
         "s1_label": "Schritt 1 — Jeden Ton als Dreiklang denken (nur Buchstaben):",
-        "s2_label": "Schritt 2 — Dreiklänge mit den Vorzeichen der Tonleiter aktualisieren (Fis Cis Gis):",
+        "s2_label": "Schritt 2 — Dreiklänge mit den Vorzeichen der Tonleiter aktualisieren (F♯ C♯ G♯):",
         "s3_label": "Schritt 3 — Jeden Akkord spielen und seinen Charakter hören (hell = Dur, dunkel = Moll):",
         "s4_label": "Ergebnis — Muster der Akkordqualitäten:"
       },

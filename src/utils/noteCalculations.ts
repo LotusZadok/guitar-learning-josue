@@ -5,7 +5,9 @@ import type { ChromaticNote, NoteSpelling, Tonic } from "../types/music";
 // Reunión 22/11/26 (#8, #5; D5): un solo formateador para mostrar una nota.
 // Acepta grafía ASCII o con glifo (F#, F♯, Bb, B♭, Bbb, Fx) y devuelve letra +
 // glifo. En alemán solo cambia la letra B: B → H y B♭ → B (H♯, H♭♭). Nunca se
-// pasa a playNote: Note.freq('H4') es null.
+// pasa a playNote: Note.freq('H4') es null. Reunión 2/12/26 (#15, #60): el
+// profesor quiere el símbolo en pantalla también en alemán ("ven el sostenido
+// y dicen Cis"); el nombre -is/-es lo da nombreNota.
 const ALTERACION_GLIFO: Record<string, string> = {
   "": "", "#": "♯", "♯": "♯", b: "♭", "♭": "♭", bb: "♭♭", "♭♭": "♭♭", x: "x", "##": "x", "♯♯": "x",
 };
@@ -36,11 +38,14 @@ function letraYAlteracion(grafia: string): [string, string] | null {
   return [m[1], alteracion];
 }
 
+function letraEnPantalla(letra: string, alteracion: string, lang: string): string {
+  if (lang === "de" && letra === "B") return alteracion === "♭" ? "B" : "H" + alteracion;
+  return letra + alteracion;
+}
+
 export function formatNote(grafia: string, lang: string): string {
   const partes = letraYAlteracion(grafia);
-  if (!partes) return grafia;
-  const [letra, alteracion] = partes;
-  return lang === "de" ? nombreAleman(letra, alteracion) : letra + alteracion;
+  return partes ? letraEnPantalla(partes[0], partes[1], lang) : grafia;
 }
 
 // Un cifrado (A7, Bbmaj7, F#m7b5, F##dim) para mostrar: la fundamental con letra +
@@ -55,9 +60,7 @@ export function formatChordSymbol(cifrado: string, lang: string): string {
   }
   const partes = letraYAlteracion(m[1]);
   if (!partes) return cifrado;
-  const [letra, alteracion] = partes;
-  const raiz = lang === "de" && letra === "B" ? (alteracion === "♭" ? "B" : "H" + alteracion) : letra + alteracion;
-  return raiz + m[2].replace(/#/g, "♯").replace(/b/g, "♭");
+  return letraEnPantalla(partes[0], partes[1], lang) + m[2].replace(/#/g, "♯").replace(/b/g, "♭");
 }
 
 // Reunión 22/11/26 (#9, #10; D6): en alemán los intervalos usan K (klein),
@@ -100,7 +103,9 @@ export function spelledNameES(spelling: string): string {
 // Reunión 22/11/26 (#10): el nombre hablado de una nota sigue al idioma. En
 // español es el solfeo (Re♭), en alemán el nombre de allá (Des, H, B).
 export function nombreNota(grafia: string, lang: string): string {
-  return lang === "de" ? formatNote(grafia, "de") : spelledNameES(grafia);
+  if (lang !== "de") return spelledNameES(grafia);
+  const partes = letraYAlteracion(grafia);
+  return partes ? nombreAleman(partes[0], partes[1]) : grafia;
 }
 
 // === Major scale spelling (T1 §1.4 / §1.7) ===
