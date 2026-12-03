@@ -40,7 +40,7 @@ PREPARAR = """async ({tonic, octave, oir}) => {
     window.__notas = [];
     const sonar = audio.instrument.playNote;
     audio.instrument.playNote = (ctx, f, d, out) => {
-      window.__notas.push({t: performance.now(), f, g: out.gain.value});
+      window.__notas.push({t: performance.now(), f, d, g: out.gain.value});
       if (oir) sonar(ctx, f, d, out);
     };
   }
@@ -632,13 +632,46 @@ def prueba_arboles_semitonos(b):
         p.cerrar()
 
 
+def sin_traslape(p, separacion_ms=60):
+    """Reunión 2/12, #51: un acorde termina antes de que empiece el siguiente. Devuelve los traslapes en ms."""
+    grupos, ultimo = [], None
+    for n in sorted(p.pg.evaluate('window.__notas'), key=lambda n: n['t']):
+        nuevo = ultimo is None or (n['t'] - ultimo >= separacion_ms and midi(n['f']) < midi(grupos[-1][-1]['f']))
+        grupos.append([n]) if nuevo else grupos[-1].append(n)
+        ultimo = n['t']
+    return [round(max(x['t'] + x['d'] * 1000 for x in a) - b[0]['t']) for a, b in zip(grupos, grupos[1:])
+            if max(x['t'] + x['d'] * 1000 for x in a) - b[0]['t'] > 40]
+
+
+def prueba_conduccion_tonizacion(b):
+    """Reunión 2/12, #26 y #27: en 5.2 las dominantes secundarias y los escenarios suenan con conducción y el bajo abajo."""
+    p = Pagina(b, 't5', tonic='C')
+    s = p.seccion('s-t3-tonizacion')
+    p.limpiar()
+    p.tocar(s.get_by_role('button', name=re.compile(r'\(V\/ii\)$')), 4500)
+    revisar_conduccion('5.2 Do: A7 → Dm7 con conducción', separar_arpegios(p.notas()), ['A', 'D'])
+    check('5.2 Do: A7 termina antes de Dm7', not sin_traslape(p), str(sin_traslape(p)))
+    p.cerrar()
+    for indice, raices in ((0, ['D', 'G', 'C']), (1, ['B', 'E', 'A'])):
+        for modo in ('Bloque', 'Arpegio'):
+            p = Pagina(b, 't5', tonic='C')
+            s = p.seccion('s-t3-tonizacion')
+            p.tocar(s.locator('[role=group] button').nth(indice))
+            p.limpiar()
+            p.tocar(s.get_by_role('button', name=modo, exact=True), 7500)
+            acordes = separar_arpegios(p.notas()) if modo == 'Arpegio' else p.acordes()
+            revisar_conduccion(f'5.2 Do escenario {indice + 1} en {modo.lower()}', acordes, raices)
+            check(f'5.2 Do escenario {indice + 1} en {modo.lower()}: sin traslape entre acordes', not sin_traslape(p), str(sin_traslape(p)))
+            p.cerrar()
+
+
 PRUEBAS = {'lab': prueba_lab, 'sus': prueba_sus, 'compas': prueba_compas, 'tempo': prueba_tempo, 'constructor': prueba_constructor, 't1': prueba_t1,
            'resumen': prueba_resumen_acordes, 'tritono': prueba_tritono, 'conduccion': prueba_conduccion,
            'navegacion': prueba_navegacion, 'grafias': prueba_grafias,
            'textos53': prueba_textos_53, 'aleman_h': prueba_aleman_h,
            'tabla_grados': prueba_tabla_grados, 'i7_menor': prueba_i7_menor, 'mayor_sin_m': prueba_mayor_sin_m,
            'simbolos_dim': prueba_simbolos_dim, 'dim7': prueba_dim7,
-           'aleman_simbolos': prueba_aleman_simbolos, 'aleman_textos': prueba_aleman_textos, 'arboles_semitonos': prueba_arboles_semitonos}
+           'aleman_simbolos': prueba_aleman_simbolos, 'aleman_textos': prueba_aleman_textos, 'arboles_semitonos': prueba_arboles_semitonos, 'conduccion_tonizacion': prueba_conduccion_tonizacion}
 
 if __name__ == '__main__':
     elegidas = [a for a in sys.argv[1:] if a != '--oir'] or list(PRUEBAS)

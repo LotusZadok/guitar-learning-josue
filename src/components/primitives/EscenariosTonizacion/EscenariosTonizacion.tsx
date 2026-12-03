@@ -1,6 +1,8 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useChordPlayer } from '../../../hooks/useChordPlayer';
+import { REFERENCE_OCTAVE } from '../../../hooks/useAudioEngine';
+import { conducirVoces } from '../../../utils/conduccionVoces';
 import { useUIStore } from '../../../stores/useUIStore';
 import { formatChordSymbol, tonizacionEscenarios } from '../../../utils/noteCalculations';
 import PlaybackButton from '../../shared/PlaybackButton/PlaybackButton';
@@ -8,7 +10,6 @@ import styles from './EscenariosTonizacion.module.css';
 
 const NOTE_DURATION = 1.3;
 const ARPEGGIO_GAP_MS = 130;
-const CHORD_GAP_MS = 900;
 
 interface Props {
   /** Etiquetas de los dos escenarios; vienen de la sección (i18n). */
@@ -28,6 +29,15 @@ export default function EscenariosTonizacion({ labels }: Props) {
   const [activo, setActivo] = useState<number | null>(null);
 
   const grados = escenarios[modo];
+  // Reunión 2/12/26 (#26, #27): el escenario encadenado suena con conducción de
+  // voces y el bajo una octava abajo; cada tarjeta suelta sigue en fundamental.
+  const conducidos = useMemo(
+    () =>
+      conducirVoces(grados.map((g) => g.chord.members.map((m) => m.chromatic)), REFERENCE_OCTAVE).map(
+        ({ bajo, voces }) => [bajo, ...voces],
+      ),
+    [grados],
+  );
 
   const playCard = useCallback(
     (idx: number) => {
@@ -45,21 +55,22 @@ export default function EscenariosTonizacion({ labels }: Props) {
       if (playing) return;
       clear();
       setPlaying(mode);
-      grados.forEach((_, idx) => {
+      const gap = mode === 'arpegio' ? ARPEGGIO_GAP_MS : 0;
+      // Cada acorde entra cuando el anterior terminó, para que no se mezclen (#51).
+      let entrada = 0;
+      conducidos.forEach((notas, idx) => {
         at(() => {
           setActivo(idx);
-          playChord(grados[idx].chord.members, mode === 'arpegio' ? ARPEGGIO_GAP_MS : 0);
-        }, idx * CHORD_GAP_MS);
+          playChord(notas, gap);
+        }, entrada);
+        entrada += (notas.length - 1) * gap + NOTE_DURATION * 1000;
       });
-      at(
-        () => {
-          setPlaying(null);
-          setActivo(null);
-        },
-        grados.length * CHORD_GAP_MS + NOTE_DURATION * 500,
-      );
+      at(() => {
+        setPlaying(null);
+        setActivo(null);
+      }, entrada);
     },
-    [clear, at, grados, playChord, playing],
+    [clear, at, conducidos, playChord, playing],
   );
 
   return (

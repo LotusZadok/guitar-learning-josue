@@ -1,13 +1,14 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useChordPlayer } from '../../../hooks/useChordPlayer';
+import { REFERENCE_OCTAVE } from '../../../hooks/useAudioEngine';
+import { conducirVoces } from '../../../utils/conduccionVoces';
 import { useUIStore } from '../../../stores/useUIStore';
 import { formatChordSymbol, secondaryDominants } from '../../../utils/noteCalculations';
 import styles from './DominantesSecundarias.module.css';
 
 const NOTE_DURATION = 1.3;
 const ARPEGGIO_GAP_MS = 130;
-const CHORD_GAP_MS = 700;
 
 // §3.8 · Las 5 dominantes secundarias (V/x → grado tonizado). Cada tarjeta reproduce
 // la dominante y su resolución al grado, mostrando que cualquier grado puede
@@ -25,9 +26,17 @@ export default function DominantesSecundarias() {
       if (active !== null) return;
       setActive(idx);
       clear();
-      playChord(rows[idx].dom.members, ARPEGGIO_GAP_MS);
-      playChord(rows[idx].target.members, ARPEGGIO_GAP_MS, CHORD_GAP_MS);
-      at(() => setActive(null), CHORD_GAP_MS + NOTE_DURATION * 1000);
+      // Reunión 2/12/26 (#26, #27): la dominante y su resolución con conducción de
+      // voces y el bajo una octava abajo. La resolución entra cuando la dominante
+      // terminó, para que no se mezclen (#51).
+      const [dom, destino] = conducirVoces(
+        [rows[idx].dom.members, rows[idx].target.members].map((ms) => ms.map((m) => m.chromatic)),
+        REFERENCE_OCTAVE,
+      ).map(({ bajo, voces }) => [bajo, ...voces]);
+      const entrada = (dom.length - 1) * ARPEGGIO_GAP_MS + NOTE_DURATION * 1000;
+      playChord(dom, ARPEGGIO_GAP_MS);
+      playChord(destino, ARPEGGIO_GAP_MS, entrada);
+      at(() => setActive(null), entrada + (destino.length - 1) * ARPEGGIO_GAP_MS + NOTE_DURATION * 1000);
     },
     [active, playChord, at, clear, rows],
   );

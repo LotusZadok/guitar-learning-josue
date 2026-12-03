@@ -4,6 +4,7 @@ import { acordeDeGrado, acordeDeSlot, armaduraPorId, etiquetaTonalidad, ARMADURA
 import { gradosDe, type GradoId, type Modo } from '../src/utils/progresionArmonica.ts';
 import { conducirVoces, type Disposicion } from '../src/utils/conduccionVoces.ts';
 import { ALL } from '../src/data/notes.ts';
+import { secondaryDominants, tonizacionEscenarios } from '../src/utils/noteCalculations.ts';
 import type { ChromaticNote } from '../src/types/music';
 import { check, resumen } from './verify-helpers.ts';
 
@@ -200,5 +201,28 @@ for (const arm of ['C', 'F#', 'Db', 'B']) {
   }
 }
 check('en Do, Fa♯, Re♭ y Si: voces por encima del bajo, bajo en la fundamental (oct. 3), posición cerrada', fallasDeRango, []);
+
+console.log('\n· Conducción en dominantes secundarias y tonización (reunión 2/12/26, #26, #27) ·');
+const fallasSecundarias: string[] = [];
+for (const t of ['C', 'G', 'F#', 'Db', 'B', 'Gb'] as const) {
+  const esc = tonizacionEscenarios(t);
+  const progresiones = [
+    ...secondaryDominants(t).map((r) => [r.dom.members, r.target.members]),
+    esc.mayor.map((g) => g.chord.members),
+    esc.menor.map((g) => g.chord.members),
+  ].map((seq) => seq.map((ms) => ms.map((m) => m.chromatic)));
+  for (const acordes of progresiones) {
+    const d = conducirVoces(acordes, 4);
+    d.forEach((x, i) => {
+      if (x.bajo.chromatic !== acordes[i][0] || x.bajo.octave !== 3) fallasSecundarias.push(`${t} ${escribir(x)}: bajo`);
+    });
+    for (let i = 1; i < d.length; i++) {
+      const antes = d[i - 1].voces.map(midi), ahora = d[i].voces.map(midi);
+      const salto = Math.max(...antes.map((a) => Math.min(...ahora.map((b) => Math.abs(a - b)))));
+      if (salto > 2) fallasSecundarias.push(`${t} ${escribir(d[i - 1])} → ${escribir(d[i])}: salto ${salto}`);
+    }
+  }
+}
+check('V7/x → x y los dos escenarios de 5.2: bajo en la fundamental una octava abajo, ninguna voz salta más de 2 semitonos (medido)', fallasSecundarias, []);
 
 resumen();
