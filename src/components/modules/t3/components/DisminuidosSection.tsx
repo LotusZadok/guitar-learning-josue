@@ -9,9 +9,11 @@ import styles from './DisminuidosSection.module.css';
 
 // 3.2 · Acordes disminuidos. m7♭5 y dim7 comparten T·3m·5d y solo difieren en
 // la 7ª (7m vs 7d). Fórmulas del source of truth de T3.
+// Símbolo: ø (bolita rayada) para el semidisminuido y ° (bolita completa) para
+// el disminuido completo (reunión 2/12/26, #49).
 const ROWS = [
-  { formula: 'T + 3m + 5d + 7m', code: 'm7♭5' },
-  { formula: 'T + 3m + 5d + 7d', code: 'dim7' },
+  { formula: 'T + 3m + 5d + 7m', code: 'm7♭5', symbol: 'ø' },
+  { formula: 'T + 3m + 5d + 7d', code: 'dim7', symbol: '°' },
 ] as const;
 
 // Solo la 7ª cambia entre las dos familias (se resalta).
@@ -55,6 +57,7 @@ export default function DisminuidosSection() {
               <th scope="col">{h.chord}</th>
               <th scope="col">{h.formula}</th>
               <th scope="col">{h.code}</th>
+              <th scope="col">{h.symbol}</th>
             </tr>
           </thead>
           <tbody>
@@ -63,6 +66,7 @@ export default function DisminuidosSection() {
                 <th scope="row">{names[i]}</th>
                 <td>{intervalLabel(r.formula, i18n.language)}</td>
                 <td>{r.code}</td>
+                <td className={styles.symbol}>{r.symbol}</td>
               </tr>
             ))}
           </tbody>

@@ -44,7 +44,8 @@
       "table_headers": {
         "chord": "Acorde",
         "formula": "Fórmula",
-        "code": "Cifrado"
+        "code": "Cifrado",
+        "symbol": "Símbolo"
       },
       "chords": ["Semidisminuido", "Disminuido completo"],
       "difference": "Las dos familias comparten la tónica, la 3m y la 5d. Solo se diferencian en la séptima: el semidisminuido lleva 7m; el disminuido completo lleva 7d, un semitono más abajo.",

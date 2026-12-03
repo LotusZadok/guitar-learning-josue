@@ -43,4 +43,10 @@
   color: var(--paper);
   font-weight: 600;
 }
+/* ø y ° a 13px se confunden con una o y un punto: un paso más de cuerpo. */
+.symbol {
+  font-size: 18px;
+  line-height: 1;
+  color: var(--paper);
+}
 

@@ -46,7 +46,8 @@
       "table_headers": {
         "chord": "Akkord",
         "formula": "Formel",
-        "code": "Chiffre"
+        "code": "Chiffre",
+        "symbol": "Symbol"
       },
       "chords": ["Halbvermindert", "Voll vermindert"],
       "difference": "Beide Familien teilen Tonika, 3K und 5V. Sie unterscheiden sich nur in der Septime: der halbverminderte hat 7K; der voll verminderte hat 7V, einen Halbton tiefer.",

@@ -541,11 +541,24 @@ def prueba_mayor_sin_m(b):
     p.cerrar()
 
 
+
+def prueba_simbolos_dim(b):
+    """Reunión 2/12, #49: la tabla de 3.3 tiene la columna Símbolo con ø y °."""
+    for idioma, cabecera in (('es', 'Símbolo'), ('de', 'Symbol')):
+        p = Pagina(b, 't3', idioma=idioma)
+        tabla = p.seccion('s-t3-disminuidos').locator('table').first
+        filas = [[c.inner_text().strip() for c in f.locator('th, td').all()] for f in tabla.locator('tr').all()]
+        check(f'3.3 ({idioma}): columna {cabecera} con ø en el semidisminuido y ° en el completo',
+              filas[0][-1] == cabecera and filas[1][-1] == 'ø' and filas[2][-1] == '°', str(filas))
+        p.cerrar()
+
+
 PRUEBAS = {'lab': prueba_lab, 'sus': prueba_sus, 'compas': prueba_compas, 'tempo': prueba_tempo, 'constructor': prueba_constructor, 't1': prueba_t1,
            'resumen': prueba_resumen_acordes, 'tritono': prueba_tritono, 'conduccion': prueba_conduccion,
            'navegacion': prueba_navegacion, 'grafias': prueba_grafias,
            'textos53': prueba_textos_53, 'aleman_h': prueba_aleman_h,
-           'tabla_grados': prueba_tabla_grados, 'i7_menor': prueba_i7_menor, 'mayor_sin_m': prueba_mayor_sin_m}
+           'tabla_grados': prueba_tabla_grados, 'i7_menor': prueba_i7_menor, 'mayor_sin_m': prueba_mayor_sin_m,
+           'simbolos_dim': prueba_simbolos_dim}
 
 if __name__ == '__main__':
     elegidas = [a for a in sys.argv[1:] if a != '--oir'] or list(PRUEBAS)
