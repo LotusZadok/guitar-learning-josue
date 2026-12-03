@@ -381,7 +381,7 @@ const TONAL_QUALITY: Record<IntervalQuality, string> = {
   dim: "d",
 };
 
-function intervalSemitones(
+export function intervalSemitones(
   number: IntervalNumber,
   quality: IntervalQuality,
 ): number {

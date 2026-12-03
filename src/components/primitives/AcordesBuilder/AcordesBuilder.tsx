@@ -8,11 +8,13 @@ import {
   intervalLabel,
   formatChordSymbol,
   formatNote,
+  intervalSemitones,
   nombreNota,
   intervalMemberFromTonic,
   type IntervalMember,
 } from '../../../utils/noteCalculations';
 import PlaybackButton from '../../shared/PlaybackButton/PlaybackButton';
+import FilaSemitonos from '../../shared/FilaSemitonos/FilaSemitonos';
 import { BUILDER_17, type BuilderConfig, type BuilderNode } from './configs';
 import styles from './AcordesBuilder.module.css';
 
@@ -288,7 +290,17 @@ export default function AcordesBuilder({ config = BUILDER_17, path, playingRole,
                 {nombreNota(tonicMember.spelled, lang)} {t(`common.chord_names.${currentChord.calidad}`)}
               </span>
             </p>
-            <p className={styles.chordNotes}>{chordMembers.map((m) => formatNote(m.spelled, lang)).join('  ')}</p>
+            <FilaSemitonos
+              className={styles.chordNotes}
+              celdas={['T', ...selected].map((rol, i) => {
+                const nodo = nodeByRole.get(rol);
+                return {
+                  clave: rol,
+                  contenido: formatNote(chordMembers[i].spelled, lang),
+                  semis: nodo ? intervalSemitones(nodo.number, nodo.quality) : 0,
+                };
+              })}
+            />
                 <div className={styles.audioRow}>
               <PlaybackButton
                 mode="bloque"

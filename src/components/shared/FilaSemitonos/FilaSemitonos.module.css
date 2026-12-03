@@ -1,0 +1,27 @@
+/* Sin color de nota en los +n (Note-Color Quarantine, DESIGN.md L406). */
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* `p, li` global fija 16px y --text-body: la celda hereda el tamaño y el color
+   de donde se use (un paso activo o pasado, la lectura de un árbol). */
+.celda {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+.semis {
+  min-height: 1.4em;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}

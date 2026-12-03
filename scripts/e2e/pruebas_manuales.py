@@ -612,13 +612,33 @@ def prueba_aleman_textos(b):
     p.cerrar()
 
 
+def elegir_camino(p, s, roles):
+    for rol in roles:
+        # El último: en 3.2 las pilas de acordes de arriba también tienen nodos '5 · Sol'.
+        nodo = [n for n in s.locator('g[role=button]').all() if n.get_attribute('aria-label').startswith(f'{rol} · ')][-1]
+        p.tocar(nodo, 300)
+
+
+def prueba_arboles_semitonos(b):
+    """Reunión 2/12, #18: los árboles muestran las notas en una línea con los semitonos desde la tónica debajo."""
+    for ruta, seccion, camino, notas, semis in (('t3', 's-t3-acordes-septima', ['3m', '5', '7m'], ['C', 'E♭', 'G', 'B♭'], ['+3', '+7', '+10']),
+                                               ('t4', 's-t4-aumentados', ['3M', '5a'], ['C', 'E', 'G♯'], ['+4', '+8'])):
+        p = Pagina(b, ruta, tonic='C')
+        s = p.seccion(seccion)
+        elegir_camino(p, s, camino)
+        celdas = [c.inner_text().split(chr(10)) for c in s.locator('[role=status] li').all()]
+        leidas = [c[0].strip() for c in celdas], [c[-1].strip() for c in celdas if len(c) > 1]
+        check(f'{seccion} Do {"-".join(camino)}: {" ".join(notas)} con {" ".join(semis)} debajo', leidas == (notas, semis), str(leidas))
+        p.cerrar()
+
+
 PRUEBAS = {'lab': prueba_lab, 'sus': prueba_sus, 'compas': prueba_compas, 'tempo': prueba_tempo, 'constructor': prueba_constructor, 't1': prueba_t1,
            'resumen': prueba_resumen_acordes, 'tritono': prueba_tritono, 'conduccion': prueba_conduccion,
            'navegacion': prueba_navegacion, 'grafias': prueba_grafias,
            'textos53': prueba_textos_53, 'aleman_h': prueba_aleman_h,
            'tabla_grados': prueba_tabla_grados, 'i7_menor': prueba_i7_menor, 'mayor_sin_m': prueba_mayor_sin_m,
            'simbolos_dim': prueba_simbolos_dim, 'dim7': prueba_dim7,
-           'aleman_simbolos': prueba_aleman_simbolos, 'aleman_textos': prueba_aleman_textos}
+           'aleman_simbolos': prueba_aleman_simbolos, 'aleman_textos': prueba_aleman_textos, 'arboles_semitonos': prueba_arboles_semitonos}
 
 if __name__ == '__main__':
     elegidas = [a for a in sys.argv[1:] if a != '--oir'] or list(PRUEBAS)

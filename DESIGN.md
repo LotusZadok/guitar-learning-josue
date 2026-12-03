@@ -468,6 +468,9 @@ Esta sección lista deudas que las auditorías y pasadas de resolución identifi
 
 Esta sub-sección lista deudas que **sí** fueron resueltas. Útil para no reabrirlas y para entender el camino de la doctrina.
 
+**Ola 12 de la reunión del 2/12 (2026-12-02): todos los árboles con la fila +n (#18):**
+- ✓ La fila de notas con los semitonos debajo del paso 2 de §1.7 pasa a `shared/FilaSemitonos` (segundo uso real) y la usan la lectura de `AcordesBuilder` (todos los árboles: 1.7, 3.2, 3.4, 4.3, 4.7, 5.1) y `AcordeProceso`. El +n es la distancia desde la tónica, como en §1.7 (Cm7: E♭ +3, G +7, B♭ +10), no entre notas vecinas como suponía el plan; sale de `intervalSemitones`, ahora exportada (prueba en `verify:t3`). Sin color de nota en los +n (L406). Prueba `arboles_semitonos` (e2e).
+
 **Ola 11 de la reunión del 2/12 (2026-12-02): alemán, textos y formatos (#1, #28, #33, #34, #36):**
 - ✓ (a) Contenido en `de.json`: el vi es "Submediante"; los consejos de §1.8 y §2.6 ya no cuentan "14" tonalidades, como en español; §1.1 deja de hablar de los nombres en español ("mittleres C"); donde el español escribe 3M o 5J, el alemán escribe 3G, 3K, 5R y 5V (§1.7, §1.8, `t3.s312.builder_intro` y el paso 2 de §1.7, que ahora usa `intervalLabel`). La prosa con palabras ("große Terz") se queda, como "tercera mayor" en español. Orden número-calidad (5R) sin cambio hasta N2 (D11). (b) UI: en alemán §1.1 quita el solfeo de afuera del círculo, y la tríada maestra rotula los ordinales con punto (`ROLE_LABELS_DE`: 3., 5., 7.). `LABELS_DE` de §1.6 (Terz, Quinte) no se tocó: el español también usa palabras ahí y es candidato del pedido bloqueado #32. Pruebas en `verify:notacion` y `aleman_textos` (e2e).
 

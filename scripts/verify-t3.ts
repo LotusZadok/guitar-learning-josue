@@ -3,6 +3,7 @@
 import {
   FAMILIAS_DIM7,
   dim7DesdeNota,
+  intervalSemitones,
   acordeDominante,
   progresionIIVI,
   spelledIntervalFromTonic,
@@ -116,5 +117,10 @@ const desde = (familia: number, inicio: Parameters<typeof dim7DesdeNota>[1]) =>
 check('familia 1 desde Do: C4 D#4 F#4 A4', desde(0, 'C'), ['C4', 'D#4', 'F#4', 'A4']);
 check('familia 1 desde Mi♭: la elegida es la más grave y las demás suben', desde(0, 'D#'), ['D#4', 'F#4', 'A4', 'C5']);
 check('familia 3 desde Si: B4 D5 F5 G#5', desde(2, 'B'), ['B4', 'D5', 'F5', 'G#5']);
+
+console.log('\n· Semitonos desde la tónica en los árboles (reunión 2/12/26, #18) ·');
+const ROLES = [['T', 1, 'P'], ['2', 2, 'M'], ['3m', 3, 'm'], ['3M', 3, 'M'], ['4', 4, 'P'], ['5', 5, 'P'], ['5d', 5, 'dim'], ['5a', 5, 'aug'], ['7d', 7, 'dim'], ['7m', 7, 'm'], ['7M', 7, 'M']] as const;
+check('T=0, 2=2, 3m=3, 3M=4, 4=5, 5=7, 5d=6, 5a=8, 7d=9, 7m=10, 7M=11',
+  ROLES.map(([, n, q]) => intervalSemitones(n, q)), [0, 2, 3, 4, 5, 7, 6, 8, 9, 10, 11]);
 
 resumen();

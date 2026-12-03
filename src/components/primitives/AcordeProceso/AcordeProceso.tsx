@@ -18,6 +18,7 @@ import { useProcessAnimation } from '../../modules/t2/hooks/useProcessAnimation'
 import { caminoPorPaso } from '../../../utils/procesos';
 import ProcessControls from '../../shared/ProcessControls/ProcessControls';
 import Prose from '../../shared/Prose/Prose';
+import FilaSemitonos from '../../shared/FilaSemitonos/FilaSemitonos';
 import AcordesBuilder, { PLAYING_ALL } from '../AcordesBuilder/AcordesBuilder';
 import { BUILDER_17 } from '../AcordesBuilder/configs';
 import type { Tonic } from '../../../types/music';
@@ -273,21 +274,18 @@ export default function AcordeProceso({ eyebrow }: Props) {
                 <div className={styles.cuerpo}>
                   <Prose segment={paso.texto} />
                   {paso.fila && (
-                    <ol className={styles.fila}>
-                      {paso.fila.map((c) => (
-                        <li key={c.semis} className={styles.celda}>
-                          <span>
-                            {c.notas.map((n, j) => (
-                              <Fragment key={n}>
-                                {j > 0 && '/'}
-                                <Prose segment={[fragmentoNota(n, c.octava)]} />
-                              </Fragment>
-                            ))}
-                          </span>
-                          <span className={styles.semis}>{c.semis > 0 ? `+${c.semis}` : ''}</span>
-                        </li>
-                      ))}
-                    </ol>
+                    <FilaSemitonos
+                      celdas={paso.fila.map((c) => ({
+                        clave: String(c.semis),
+                        semis: c.semis,
+                        contenido: c.notas.map((n, j) => (
+                          <Fragment key={n}>
+                            {j > 0 && '/'}
+                            <Prose segment={[fragmentoNota(n, c.octava)]} />
+                          </Fragment>
+                        )),
+                      }))}
+                    />
                   )}
                   {paso.aclaracion && (
                     <p className={styles.aclaracion}>
