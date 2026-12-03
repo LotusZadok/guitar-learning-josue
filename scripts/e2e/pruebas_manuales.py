@@ -511,11 +511,25 @@ def prueba_tabla_grados(b):
                   len(anchos) == 1 and all(m[1] == 0 for m in medidas.values()), str(medidas))
 
 
+
+def prueba_i7_menor(b):
+    """Reunión 2/12, #7: en 4.5 la cadencia menor termina en i7 (Am7 en Do)."""
+    p = Pagina(b, 't4', tonic='C')
+    s = p.seccion('s-t3-progresion-menor')
+    tarjeta = s.get_by_role('button', name=re.compile(r'^Am7,'))
+    check('4.5 Do: la última tarjeta es Am7 con el romano i7', tarjeta.count() == 1 and 'i7' in tarjeta.inner_text(),
+          tarjeta.inner_text().replace(chr(10), ' ') if tarjeta.count() else 'sin tarjeta Am7')
+    sono = sorted(p.sonido_de(tarjeta, 1500)) if tarjeta.count() else []
+    check('4.5 Do: Am7 suena La-Do-Mi-Sol desde el La', clases(sono) == ['A', 'C', 'E', 'G'] and sono and sono[0] % 12 == 9,
+          ' '.join(map(nombre, sono)))
+    p.cerrar()
+
+
 PRUEBAS = {'lab': prueba_lab, 'sus': prueba_sus, 'compas': prueba_compas, 'tempo': prueba_tempo, 'constructor': prueba_constructor, 't1': prueba_t1,
            'resumen': prueba_resumen_acordes, 'tritono': prueba_tritono, 'conduccion': prueba_conduccion,
            'navegacion': prueba_navegacion, 'grafias': prueba_grafias,
            'textos53': prueba_textos_53, 'aleman_h': prueba_aleman_h,
-           'tabla_grados': prueba_tabla_grados}
+           'tabla_grados': prueba_tabla_grados, 'i7_menor': prueba_i7_menor}
 
 if __name__ == '__main__':
     elegidas = [a for a in sys.argv[1:] if a != '--oir'] or list(PRUEBAS)

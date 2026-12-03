@@ -45,11 +45,11 @@ check(
   ['AmMaj7', 'Bm7♭5', 'Cmaj7♯5', 'Dm7', 'E7', 'Fmaj7', 'G♯°7'],
 );
 
-console.log('\n— Regresión: el ii°-V7-i de 3.10 sigue igual —');
+console.log('\n— El ii°-V7-i7 de 4.5 (reunión 2/12/26, #7: el i lleva séptima) —');
 check(
-  'C menor: Bm7♭5, E7 con G♯, Am',
-  progresionIIVI({ tonica: 'C', modo: 'menor', septimaEnI: false }).map((c) => c.notas.join(' ')),
-  ['B D F A', 'E G♯ B D', 'A C E'],
+  'C menor: Bm7♭5, E7 con G♯, Am7',
+  progresionIIVI({ tonica: 'C', modo: 'menor' }).map((c) => c.notas.join(' ')),
+  ['B D F A', 'E G♯ B D', 'A C E G'],
 );
 
 console.log('\n— 4.4: qué acordes cambian con la sensible ("cuatro acordes diferentes", reunión 19/10/26) —');

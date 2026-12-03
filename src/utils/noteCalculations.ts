@@ -631,26 +631,23 @@ const IIVI_MENOR: DefIIVI[] = [
   { grado: 1, sufijo: "m7♭5", voces: [1, 3, 5, 0], rol: "medium" },
   { grado: 4, sufijo: "7", voces: [4, 6, 1, 3], rol: "tense", sensibleElevada: true },
 ];
-const I_MENOR_TRIADA: DefIIVI = { grado: 0, sufijo: "m", voces: [0, 2, 4], rol: "stable" };
+// El i lleva séptima en 4.5 y en 5.2: "todos deberían tener séptima, o ninguno"
+// (§3.8), y el profesor lo confirmó para 4.5 el 2/12/26 (#7).
 const I_MENOR_SEPTIMA: DefIIVI = { grado: 0, sufijo: "m7", voces: [0, 2, 4, 6], rol: "stable" };
 
 // `tonica` es la tónica MAYOR activa: en modo menor se usa su relativa (misma
-// armadura). `septimaEnI` existe porque §3.10 muestra el i como tríada
-// (decisión de su ola) y §3.8 lo pide con séptima ("todos deberían tener
-// séptima, o ninguno").
+// armadura).
 export function progresionIIVI({
   tonica,
   modo,
-  septimaEnI,
 }: {
   tonica: Tonic;
   modo: "mayor" | "menor";
-  septimaEnI: boolean;
 }): AcordeIIVI[] {
   const escala = modo === "mayor" ? majorScaleSpelled(tonica) : relativeMinorScaleSpelled(tonica);
   const sensible = harmonicMinorScaleSpelled(tonica)[6];
   const defs =
-    modo === "mayor" ? IIVI_MAYOR : [...IIVI_MENOR, septimaEnI ? I_MENOR_SEPTIMA : I_MENOR_TRIADA];
+    modo === "mayor" ? IIVI_MAYOR : [...IIVI_MENOR, I_MENOR_SEPTIMA];
   return defs.map((d) => ({
     cifrado: escala[d.grado] + d.sufijo,
     notas: d.voces.map((v) =>
@@ -728,7 +725,7 @@ export function tonizacionEscenarios(tonic: Tonic): {
   menor: EscenarioGrado[];
 } {
   const escenario = (modo: "mayor" | "menor"): EscenarioGrado[] =>
-    progresionIIVI({ tonica: tonic, modo, septimaEnI: true }).map((acorde, i) => ({
+    progresionIIVI({ tonica: tonic, modo }).map((acorde, i) => ({
       roman: ROMANOS_ESCENARIO[modo][i],
       chord: {
         cifrado: acorde.cifrado,

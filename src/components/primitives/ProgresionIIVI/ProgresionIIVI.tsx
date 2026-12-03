@@ -27,7 +27,7 @@ interface Props {
 // noteCalculations, compartido con los escenarios de §3.8. Aquí solo viven los
 // romanos que muestra cada sección.
 const ROMANS_MAJOR = ['ii', 'V7', 'I'];
-const ROMANS_MINOR = ['ii°', 'V7', 'i'];
+const ROMANS_MINOR = ['ii°', 'V7', 'i7'];
 
 const NOTE_DURATION = 1.4;
 const ARPEGGIO_GAP_MS = 150;
@@ -45,7 +45,6 @@ export default function ProgresionIIVI({ functions, relativeMinor = false }: Pro
     const acordes = progresionIIVI({
       tonica: tonic,
       modo: relativeMinor ? 'menor' : 'mayor',
-      septimaEnI: !relativeMinor,
     });
     return acordes.map((a, i) => {
       const seq = spelledSequenceAscending(a.notas, 4);

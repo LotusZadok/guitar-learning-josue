@@ -468,6 +468,9 @@ Esta sección lista deudas que las auditorías y pasadas de resolución identifi
 
 Esta sub-sección lista deudas que **sí** fueron resueltas. Útil para no reabrirlas y para entender el camino de la doctrina.
 
+**Ola 5 de la reunión del 2/12 (2026-12-02): el i de 4.5 lleva séptima (#7):**
+- ✓ La cadencia menor de 4.5 termina en i7 (Am7 en Do), igual que 5.2: "No, pongámoslo con séptima" (31:09). Supera la decisión de la ola de 3.10 (el i como tríada). Sin consumidores de la tríada, `progresionIIVI` pierde el parámetro `septimaEnI`. Prueba `i7_menor`.
+
 **Ola 7 de la reunión del 2/12 (2026-12-02): tabla de grados, ii° con color y ancho estándar (#40, #41):**
 - ✓ `.romanDim` toma el color de todos los roles, no solo `tense`: el ii° de la menor (rol medio) salía gris en `GradosArmonicos`, el banco y la grilla. Usa `--diatonic-medium`, el mismo token del ii mayor; no es `--amber` (Amber-Means-Sounding intacta).
 - ✓ La tabla de `GradosArmonicos` (2.6, 3.4, 4.2, 4.4) usa `table-layout: fixed` con `min-width: 840px`. Mide lo mismo en toda tonalidad; antes crecía con Fa♯ o La y solo ahí aparecía la barra. Bajo 840px se desplaza igual en todas. Prueba `tabla_grados` a 1400px y 390px.
@@ -622,7 +625,7 @@ Esta sub-sección lista deudas que **sí** fueron resueltas. Útil para no reabr
 
 **53ª ola (2026-10-19): §3.8 escenarios y par ii-V completo (pedidos #23, #24):**
 - ✓ **Los dos escenarios muestran las dos cadencias.** Mayor: `ii7 · V7 · Imaj7` (en Fa: Gm7, C7, Fmaj7). Menor, sobre la relativa: `iiø7 · V7 · i7` (Em7♭5, A7, Dm7), con la sensible elevada en el V. Romanos según la recomendación D12 del plan del 19/10.
-- ✓ **Un solo ii-V-I en `utils`.** `progresionIIVI({ tonica, modo, septimaEnI })` en `noteCalculations.ts` reemplaza las tablas y el `raise7` que vivían dentro de `ProgresionIIVI` (CLAUDE.md §6 reglas 7 y 8). Lo usan §3.7, §3.10 y §3.8. `septimaEnI:false` deja el i de §3.10 como tríada, igual que antes, hasta que el profesor diga otra cosa. Cubierto por `npm run verify:t3`, incluidas las tónicas extremas.
+- ✓ **Un solo ii-V-I en `utils`.** `progresionIIVI({ tonica, modo, septimaEnI })` en `noteCalculations.ts` reemplaza las tablas y el `raise7` que vivían dentro de `ProgresionIIVI` (CLAUDE.md §6 reglas 7 y 8). Lo usan §3.7, §3.10 y §3.8. `septimaEnI:false` deja el i de §3.10 como tríada, igual que antes, hasta que el profesor diga otra cosa. Cubierto por `npm run verify:t3`, incluidas las tónicas extremas. (Desde el 2/12/26, #7, el i de 4.5 también lleva séptima y `septimaEnI` se eliminó: la firma es `progresionIIVI({ tonica, modo })`.)
 - ✓ **El ejemplo de la generalización inserta el par completo:** `I, ii/ii, V/ii, ii, V, I` → Cmaj7, Em7♭5, A7, Dm7, G7, Cmaj7.
 - Sin color por grado en los escenarios: se mantiene. El comentario de `EscenariosTonizacion.module.css` (`.roman`) todavía habla de "calidad"; el motivo sigue valiendo (el color diatónico es de §3.7).
 

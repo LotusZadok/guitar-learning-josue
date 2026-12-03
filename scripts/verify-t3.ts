@@ -32,7 +32,7 @@ for (const t of ['C#', 'D#', 'G#', 'A#', 'Gb', 'Db'] as const) {
   const e = tonizacionEscenarios(t);
   check(`${t}: seis acordes de cuatro voces`, [...e.mayor, ...e.menor].map((g) => g.chord.members.length), [4, 4, 4, 4, 4, 4]);
   for (const modo of ['mayor', 'menor'] as const) {
-    for (const c of progresionIIVI({ tonica: t, modo, septimaEnI: true })) {
+    for (const c of progresionIIVI({ tonica: t, modo })) {
       check(`${t} ${c.cifrado}: una letra por voz`, new Set(c.notas.map((n) => n[0])).size, 4);
     }
   }
@@ -42,18 +42,18 @@ console.log('\n— ii-V-I compartido con 3.7 y 3.10 —');
 const notas = (cs: { notas: string[] }[]) => cs.map((c) => c.notas.join(' '));
 check(
   'C mayor (3.7)',
-  notas(progresionIIVI({ tonica: 'C', modo: 'mayor', septimaEnI: true })),
+  notas(progresionIIVI({ tonica: 'C', modo: 'mayor' })),
   ['D F A C', 'G B D F', 'C E G B'],
 );
 check(
-  'C menor sin séptima en el i (3.10, igual que hoy)',
-  notas(progresionIIVI({ tonica: 'C', modo: 'menor', septimaEnI: false })),
-  ['B D F A', 'E G♯ B D', 'A C E'],
+  'C menor: el i lleva séptima (4.5, reunión 2/12/26, #7)',
+  notas(progresionIIVI({ tonica: 'C', modo: 'menor' })),
+  ['B D F A', 'E G♯ B D', 'A C E G'],
 );
 check(
-  'cifrados de 3.10',
-  progresionIIVI({ tonica: 'C', modo: 'menor', septimaEnI: false }).map((c) => c.cifrado),
-  ['Bm7♭5', 'E7', 'Am'],
+  'cifrados de 4.5',
+  progresionIIVI({ tonica: 'C', modo: 'menor' }).map((c) => c.cifrado),
+  ['Bm7♭5', 'E7', 'Am7'],
 );
 
 console.log('\n— 3.6.2 dominante: voces del V7 y del vii° —');
