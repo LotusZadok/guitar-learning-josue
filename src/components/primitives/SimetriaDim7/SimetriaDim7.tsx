@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useAudioEngine, stopAllNotes } from '../../../hooks/useAudioEngine';
 import { ALL, NOTE_COLORS } from '../../../data/notes';
 import { useUIStore } from '../../../stores/useUIStore';
-import { formatChordSymbol, formatNote, FAMILIAS_DIM7, tonicChromatic, type MiembroDim7 } from '../../../utils/noteCalculations';
+import { dim7DesdeNota, formatChordSymbol, formatNote, FAMILIAS_DIM7, tonicChromatic, type MiembroDim7 } from '../../../utils/noteCalculations';
 import type { ChromaticNote } from '../../../types/music';
 import PlaybackButton from '../../shared/PlaybackButton/PlaybackButton';
 import styles from './SimetriaDim7.module.css';
@@ -49,7 +49,8 @@ export default function SimetriaDim7() {
   const { playNote } = useAudioEngine();
   const tonicChrom = tonicChromatic(useUIStore((s) => s.tonic));
   const [active, setActive] = useState(() => familyOf(tonicChrom));
-  const [hovered, setHovered] = useState<ChromaticNote | null>(null);
+  // Reunión 2/12/26 (#16): la nota desde la que suena el acorde (la más grave).
+  const [inicio, setInicio] = useState<ChromaticNote>(tonicChrom);
   const [playing, setPlaying] = useState<'bloque' | 'arpegio' | null>(null);
   const [sonando, setSonando] = useState<ChromaticNote[]>([]);
   const timers = useRef<number[]>([]);
@@ -67,7 +68,13 @@ export default function SimetriaDim7() {
   if (prevTonic !== tonicChrom) {
     setPrevTonic(tonicChrom);
     setActive(familyOf(tonicChrom));
+    setInicio(tonicChrom);
   }
+
+  const elegirFamilia = (i: number) => {
+    setActive(i);
+    setInicio(FAMILIES[i].miembros[0].note);
+  };
 
   const family = FAMILIES[active];
   const miembroDe = useCallback(
@@ -84,17 +91,6 @@ export default function SimetriaDim7() {
     [playNote],
   );
 
-  // Clic en cualquier nota: suena y salta a la familia a la que pertenece — así
-  // las 12 notas son alcanzables y se ve que las tres familias las reparten sin
-  // sobras.
-  const pick = useCallback(
-    (note: ChromaticNote) => {
-      setActive(familyOf(note));
-      scrub(note);
-    },
-    [scrub],
-  );
-
   const play = useCallback(
     (mode: 'bloque' | 'arpegio') => {
       if (playing) return;
@@ -105,12 +101,13 @@ export default function SimetriaDim7() {
       const gap = mode === 'arpegio' ? ARPEGGIO_GAP_MS : 0;
       // Reunión 19/10/26: la nota que suena lleva el contorno dorado de los
       // constructores; en arpegio de a una, en bloque las cuatro.
-      if (mode === 'bloque') setSonando(family.miembros.map((m) => m.note));
-      family.miembros.forEach((m, i) => {
+      const notas = dim7DesdeNota(active, inicio);
+      if (mode === 'bloque') setSonando(notas.map((n) => n.name));
+      notas.forEach((n, i) => {
         timers.current.push(
           window.setTimeout(() => {
-            playNote(m.note, OCTAVE, { duracion: NOTE_DURATION });
-            if (mode === 'arpegio') setSonando([m.note]);
+            playNote(n.name, n.octave, { duracion: NOTE_DURATION });
+            if (mode === 'arpegio') setSonando([n.name]);
           }, i * gap),
         );
       });
@@ -120,11 +117,11 @@ export default function SimetriaDim7() {
             setPlaying(null);
             setSonando([]);
           },
-          family.miembros.length * gap + NOTE_DURATION * 1000,
+          notas.length * gap + NOTE_DURATION * 1000,
         ),
       );
     },
-    [family, playNote, playing],
+    [active, inicio, playNote, playing],
   );
 
   return (
@@ -136,10 +133,11 @@ export default function SimetriaDim7() {
             type="button"
             className={i === active ? styles.chipActive : styles.chip}
             aria-pressed={i === active}
-            onClick={() => setActive(i)}
+            aria-label={`${isDe ? 'Familie' : 'Familia'} ${i + 1}: ${f.simbolo}${f.simboloEnarmonico ? `/${f.simboloEnarmonico}` : ''}`}
+            onClick={() => elegirFamilia(i)}
           >
-            {f.simbolo}
-            {f.simboloEnarmonico && `/${f.simboloEnarmonico}`}
+            {/* Reunión 2/12/26 (#16): "sólo pongámosle número… el uno, el dos y el tres". */}
+            {i + 1}
           </button>
         ))}
       </div>
@@ -163,9 +161,24 @@ export default function SimetriaDim7() {
         {NODES.map(({ note, x, y }) => {
           const member = familyOf(note) === active;
           const enarmonia = member ? miembroDe(note)?.enarmonia : undefined;
-          const isHovered = hovered === note;
-          const colored = member || isHovered;
           const suena = sonando.includes(note);
+          // Reunión 2/12/26 (#16): "si estamos en el uno, se podrían bloquear estas
+          // notas de en medio para que no suenen cuando pasemos". La familia se
+          // cambia solo con los botones 1, 2 y 3; el aviso dice con cuál.
+          if (!member) {
+            const aviso = isDe
+              ? `${labelOf(note)}: gehört zu Familie ${familyOf(note) + 1}, wähle oben die ${familyOf(note) + 1}`
+              : `${labelOf(note)}: es de la familia ${familyOf(note) + 1}, elija el ${familyOf(note) + 1} arriba`;
+            return (
+              <g key={note} className={styles.nodeBloqueado} role="img" aria-label={aviso}>
+                <title>{aviso}</title>
+                <circle cx={x} cy={y} r={NODE_R} fill="var(--surface)" stroke="var(--rule)" strokeWidth={1} />
+                <text x={x} y={y} className={styles.noteText} fill="var(--muted)">
+                  {labelOf(note)}
+                </text>
+              </g>
+            );
+          }
           return (
             <g
               key={note}
@@ -174,17 +187,14 @@ export default function SimetriaDim7() {
               tabIndex={0}
               role="button"
               aria-label={isDe
-                ? `${labelOf(note)}${enarmonia ? `/${enarmonia}` : ''}${member ? ` (Teil von ${family.simbolo})` : ''}: Ton abspielen`
-                : `${labelOf(note)}${enarmonia ? `/${enarmonia}` : ''}${member ? ` (parte de ${family.simbolo})` : ''}: reproducir nota`}
-              onMouseEnter={() => { setHovered(note); scrub(note); }}
-              onMouseLeave={() => setHovered(null)}
-              onFocus={() => setHovered(note)}
-              onBlur={() => setHovered(null)}
-              onClick={() => pick(note)}
+                ? `${labelOf(note)}${enarmonia ? `/${enarmonia}` : ''} (Teil von ${family.simbolo}): Ton abspielen`
+                : `${labelOf(note)}${enarmonia ? `/${enarmonia}` : ''} (parte de ${family.simbolo}): reproducir nota`}
+              onMouseEnter={() => scrub(note)}
+              onClick={() => scrub(note)}
               onKeyDown={(e: KeyboardEvent<SVGGElement>) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
-                  pick(note);
+                  scrub(note);
                 }
               }}
             >
@@ -195,15 +205,15 @@ export default function SimetriaDim7() {
                 cx={x}
                 cy={y}
                 r={NODE_R}
-                fill={colored ? NOTE_COLORS[note] : 'var(--surface)'}
-                stroke={member ? 'var(--paper)' : colored ? 'var(--amber)' : 'var(--rule)'}
-                strokeWidth={member ? 2.5 : 1}
+                fill={NOTE_COLORS[note]}
+                stroke="var(--paper)"
+                strokeWidth={2.5}
               />
               <text
                 x={x}
                 y={enarmonia ? y - 5 : y}
                 className={styles.noteText}
-                fill={colored ? '#fff' : 'var(--text-body)'}
+                fill="#fff"
               >
                 {labelOf(note)}
               </text>
@@ -213,7 +223,7 @@ export default function SimetriaDim7() {
                   {formatNote(enarmonia, i18n.language)}
                 </text>
               )}
-              {note === tonicChrom && (
+              {note === inicio && (
                 <text x={x} y={y + NODE_R + 13} className={styles.tonicMark}>
                   T
                 </text>
@@ -223,9 +233,23 @@ export default function SimetriaDim7() {
         })}
       </svg>
 
-      <p className={styles.readout}>
-        {family.miembros.map((m) => conEnarmonia(m).split('/').map((c) => formatChordSymbol(c, i18n.language)).join('/')).join(' = ')}
-      </p>
+      {/* Reunión 2/12/26 (#16): los cuatro nombres son las cuatro caras del mismo
+          acorde y eligen desde qué nota suena (esa queda como la más grave). */}
+      <div className={styles.readout} role="group" aria-label={isDe ? 'Akkord ab diesem Ton' : 'Acorde desde esta nota'}>
+        {family.miembros.map((m, i) => (
+          <span key={m.note} className={styles.cara}>
+            {i > 0 && <span aria-hidden="true">=</span>}
+            <button
+              type="button"
+              className={m.note === inicio ? styles.chipActive : styles.chip}
+              aria-pressed={m.note === inicio}
+              onClick={() => setInicio(m.note)}
+            >
+              {conEnarmonia(m).split('/').map((c) => formatChordSymbol(c, i18n.language)).join('/')}
+            </button>
+          </span>
+        ))}
+      </div>
 
       <div className={styles.audioRow}>
         <PlaybackButton mode="bloque" onClick={() => play('bloque')} playing={playing === 'bloque'} disabled={playing != null} />

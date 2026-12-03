@@ -553,12 +553,36 @@ def prueba_simbolos_dim(b):
         p.cerrar()
 
 
+
+def prueba_dim7(b):
+    """Reunión 2/12, #16: §3.3 dim7 con familias 1, 2 y 3; el acorde suena desde la nota elegida."""
+    p = Pagina(b, 't3', tonic='C')
+    s = p.seccion('s-t3-disminuidos')
+    familias = s.get_by_role('group', name='Familia disminuida').get_by_role('button')
+    check('§3.3: los chips de familia dicen 1, 2 y 3', [f.inner_text().strip() for f in familias.all()] == ['1', '2', '3'])
+    caras = s.get_by_role('group', name='Acorde desde esta nota').get_by_role('button')
+    p.tocar(familias.nth(1))
+    check('§3.3: el 2 muestra la familia de Do♯', caras.first.inner_text().startswith('C♯°'), caras.first.inner_text())
+    p.tocar(familias.nth(0))
+    bloqueada = s.locator('g[role=img]').first
+    p.limpiar(); p.esperar(450)
+    bloqueada.hover(); p.esperar(500)
+    check('§3.3: una nota de fuera de la familia no suena al pasar', p.notas() == [], bloqueada.get_attribute('aria-label'))
+    p.tocar(caras.nth(1))
+    p.limpiar(); p.esperar(450)
+    p.tocar(s.get_by_role('button', name='Arpegio', exact=True).last, 1800)
+    sono = p.notas()
+    check('§3.3 familia 1 desde Mi♭: el arpegio sube Mi♭ Sol♭ La Do', clases(sono[:1]) == ['D#'] and sono == sorted(sono) and len(sono) == 4,
+          ' '.join(map(nombre, sono)))
+    p.cerrar()
+
+
 PRUEBAS = {'lab': prueba_lab, 'sus': prueba_sus, 'compas': prueba_compas, 'tempo': prueba_tempo, 'constructor': prueba_constructor, 't1': prueba_t1,
            'resumen': prueba_resumen_acordes, 'tritono': prueba_tritono, 'conduccion': prueba_conduccion,
            'navegacion': prueba_navegacion, 'grafias': prueba_grafias,
            'textos53': prueba_textos_53, 'aleman_h': prueba_aleman_h,
            'tabla_grados': prueba_tabla_grados, 'i7_menor': prueba_i7_menor, 'mayor_sin_m': prueba_mayor_sin_m,
-           'simbolos_dim': prueba_simbolos_dim}
+           'simbolos_dim': prueba_simbolos_dim, 'dim7': prueba_dim7}
 
 if __name__ == '__main__':
     elegidas = [a for a in sys.argv[1:] if a != '--oir'] or list(PRUEBAS)

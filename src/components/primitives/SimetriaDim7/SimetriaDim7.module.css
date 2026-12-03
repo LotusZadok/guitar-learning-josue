@@ -69,6 +69,12 @@
   outline: none;
 }
 
+/* Nota fuera de la familia activa: bloqueada (no suena ni cambia de familia,
+   reunión 2/12/26, #16). Sin escala ni puntero de botón para no prometer nada. */
+.nodeBloqueado {
+  cursor: not-allowed;
+}
+
 /* Mismo pulso que la nota que suena en AcordesBuilder. */
 .nodeSonando {
   transform: scale(1.12);
@@ -89,8 +95,8 @@
   pointer-events: none;
 }
 
-/* Marca de la tónica global: la familia activa es la que la contiene, así que
-   la T explica por qué se está hablando de esta y no de otra. */
+/* Marca de la nota desde la que suena el acorde (la elegida en los cuatro
+   botones de abajo; al cambiar la tónica global, la tónica). */
 .tonicMark {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 11px;
@@ -101,16 +107,23 @@
 }
 
 /* === readout === */
-/* `margin: X auto`: la regla global `p { max-width: 90ch }` angosta la caja y
-   sin auto queda pegada a la izquierda, con el texto centrado dentro de una
-   caja descentrada. */
+/* Las cuatro caras del acorde, cada una un botón que elige la nota más grave. */
 .readout {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
   font-family: 'IBM Plex Mono', monospace;
   font-size: 15px;
-  letter-spacing: 1px;
   color: var(--paper);
-  text-align: center;
-  margin: 4px auto 14px;
+  margin: 4px 0 14px;
+}
+
+.cara {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .audioRow {

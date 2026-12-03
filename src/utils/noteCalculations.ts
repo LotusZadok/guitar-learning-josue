@@ -499,6 +499,14 @@ export const FAMILIAS_DIM7: { simbolo: string; simboloEnarmonico?: string; miemb
   },
 ];
 
+// Reunión 2/12/26 (#16): el dim7 suena desde la nota elegida, que queda como la
+// más grave (octava 4); las otras tres suben en el orden de la familia.
+export function dim7DesdeNota(familia: number, inicio: ChromaticNote): { name: ChromaticNote; octave: number }[] {
+  const notas = FAMILIAS_DIM7[familia].miembros.map((m) => m.note);
+  const i = notas.indexOf(inicio);
+  return spelledSequenceAscending([...notas.slice(i), ...notas.slice(0, i)], 4);
+}
+
 export function spelledChromaticCircle(tonic: Tonic): CircleStep[] {
   const tonicIdx = ALL.indexOf(tonicChromatic(tonic));
   return Array.from({ length: 13 }, (_, i) => {

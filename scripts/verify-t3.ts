@@ -2,6 +2,7 @@
 // Se corre con `npm run verify:t3` (node --experimental-strip-types).
 import {
   FAMILIAS_DIM7,
+  dim7DesdeNota,
   acordeDominante,
   progresionIIVI,
   spelledIntervalFromTonic,
@@ -108,5 +109,12 @@ const caminos34 = BUILDER_34.chords.map((c) => c.path.join('-'));
 check('cada camino de BUILDER_34 es único', new Set(caminos34).size, caminos34.length);
 check('BUILDER_34 incluye el menor Maj7', BUILDER_34.chords.find((c) => c.cifrado === 'mMaj7')?.path, ['3m', '5', '7M']);
 check('BUILDER_34 arma once acordes', BUILDER_34.chords.length, 11);
+
+console.log('\n— 3.3 el dim7 suena desde la nota elegida (reunión 2/12/26, #16) —');
+const desde = (familia: number, inicio: Parameters<typeof dim7DesdeNota>[1]) =>
+  dim7DesdeNota(familia, inicio).map((n) => `${n.name}${n.octave}`);
+check('familia 1 desde Do: C4 D#4 F#4 A4', desde(0, 'C'), ['C4', 'D#4', 'F#4', 'A4']);
+check('familia 1 desde Mi♭: la elegida es la más grave y las demás suben', desde(0, 'D#'), ['D#4', 'F#4', 'A4', 'C5']);
+check('familia 3 desde Si: B4 D5 F5 G#5', desde(2, 'B'), ['B4', 'D5', 'F5', 'G#5']);
 
 resumen();
