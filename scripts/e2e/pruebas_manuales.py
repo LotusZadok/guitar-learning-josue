@@ -468,10 +468,23 @@ def prueba_textos_53(b):
         p.cerrar()
 
 
+
+def prueba_aleman_h(b):
+    """Reunión 2/12, #31: en alemán el Si se escribe H en §1.6 y §1.7 (tónica Sol)."""
+    p = Pagina(b, 't1', tonic='G', idioma='de')
+    # §1.6 solo usa notas naturales: una B ahí es el Si sin traducir. En §1.7 la B
+    # alemana es Si bemol (G B D = Sol menor) y es correcta.
+    triadas = p.seccion('s-triadas').inner_text()
+    sueltas = re.findall(r'(?<![A-Za-z])B(?![A-Za-z°])', triadas)
+    check('§1.6 (de): el Si aparece como H, sin ninguna B', 'H' in triadas and not sueltas, f'{len(sueltas)} B')
+    check('§1.7 (de): Sol mayor se lee G H D', 'G H D' in p.seccion('s-acordes').inner_text())
+    p.cerrar()
+
+
 PRUEBAS = {'lab': prueba_lab, 'sus': prueba_sus, 'compas': prueba_compas, 'tempo': prueba_tempo, 'constructor': prueba_constructor, 't1': prueba_t1,
            'resumen': prueba_resumen_acordes, 'tritono': prueba_tritono, 'conduccion': prueba_conduccion,
            'navegacion': prueba_navegacion, 'grafias': prueba_grafias,
-           'textos53': prueba_textos_53}
+           'textos53': prueba_textos_53, 'aleman_h': prueba_aleman_h}
 
 if __name__ == '__main__':
     elegidas = [a for a in sys.argv[1:] if a != '--oir'] or list(PRUEBAS)

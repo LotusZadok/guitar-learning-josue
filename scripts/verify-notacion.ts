@@ -65,4 +65,10 @@ check('dobles: Fx, C##, Bbb, Ebb → G, D, A, D', ['Fx', 'C##', 'Bbb', 'Ebb'].ma
 check('con glifos: C♯, B♭, B♭♭ → C#, A#, A', ['C♯', 'B♭', 'B♭♭'].map(notaCromatica), ['C#', 'A#', 'A']);
 check('las 17 grafías de siempre no cambian', ['C', 'C#', 'Db', 'Eb', 'Gb', 'Ab', 'Bb', 'B'].map(notaCromatica), ['C', 'C#', 'C#', 'D#', 'F#', 'G#', 'A#', 'B']);
 
+console.log('\n· Alemán: el Si es H (reunión 2/12/26, #31) ·');
+check('de: la tríada de Sol es G-H-D', ['G', 'B', 'D'].map((n) => formatNote(n, 'de')), ['G', 'H', 'D']);
+const de = locales[1];
+check('de: la secuencia de sostenidos termina en H', de.t1.s08.sequence, 'F C G D A E H');
+check('de: ningún texto escribe el vii° como B°', JSON.stringify(de).includes('B°'), false);
+
 resumen();

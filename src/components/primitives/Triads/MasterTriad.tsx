@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useAudioEngine, stopAllNotes } from '../../../hooks/useAudioEngine';
 import { useUIStore } from '../../../stores/useUIStore';
 import { NATURALS, NOTE_COLORS, NOTE_ES, NOTE_DE } from '../../../data/notes';
-import { pitchClass } from '../../../utils/noteCalculations';
+import { formatNote, pitchClass } from '../../../utils/noteCalculations';
 import { ROLE_LABELS } from '../../../data/triads';
 import type { NaturalNote } from '../../../types/music';
 import styles from './Triads.module.css';
@@ -92,7 +92,7 @@ export default function MasterTriad() {
                     border: isRoot ? '2px solid var(--paper)' : 'none',
                   }}
                 >
-                  {note}
+                  {formatNote(note, isDe ? 'de' : 'es')}
                 </div>
                 <span className={styles.chainLabel}>{isDe ? NOTE_DE[note] : NOTE_ES[note]}</span>
                 <span className={`${styles.chainRole} ${roleIdx === 0 ? styles.chainRoleTonic : ''}`}>

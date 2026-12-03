@@ -4,6 +4,7 @@ import TriadNode from './TriadNode';
 import MasterTriad from './MasterTriad';
 import { NATURALS, NOTE_COLORS, NOTE_ES, NOTE_DE } from '../../../data/notes';
 import { TRIADS } from '../../../data/triads';
+import { formatNote } from '../../../utils/noteCalculations';
 import { useAudioEngine } from '../../../hooks/useAudioEngine';
 import PlaybackButton from '../../shared/PlaybackButton/PlaybackButton';
 import type { NaturalNote } from '../../../types/music';
@@ -124,13 +125,13 @@ export default function TriadsSection() {
           <div className={styles.infoType}>{isDe ? ({ Mayor: 'Dur', Menor: 'Moll', Disminuida: 'Vermindert' } as Record<string, string>)[triad.type] ?? triad.type : triad.type}</div>
           <div className={styles.infoNotes}>
             {triad.notes.map((n) => (
-              <div key={n} className={styles.infoNote} style={{ background: NOTE_COLORS[n] }}>{n}</div>
+              <div key={n} className={styles.infoNote} style={{ background: NOTE_COLORS[n] }}>{formatNote(n, isDe ? 'de' : 'es')}</div>
             ))}
           </div>
           <div className={styles.infoLabels}>
             {triad.notes.map((n, j) => (
               <span key={n}>
-                <span style={{ color: NOTE_COLORS[n], fontWeight: 600 }}>{n}</span> = {LABELS[j]}
+                <span style={{ color: NOTE_COLORS[n], fontWeight: 600 }}>{formatNote(n, isDe ? 'de' : 'es')}</span> = {LABELS[j]}
                 {j < 2 ? ' · ' : ''}
               </span>
             ))}

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useAudioEngine } from '../../../hooks/useAudioEngine';
 import { useFireGate } from '../../../hooks/useFireGate';
 import { NOTE_COLORS, NOTE_ES, NOTE_DE } from '../../../data/notes';
+import { formatNote } from '../../../utils/noteCalculations';
 import type { NaturalNote } from '../../../types/music';
 import styles from './Triads.module.css';
 
@@ -85,7 +86,7 @@ export default function TriadNode({ note, index, cx, cy, r, onHover, onPlay }: P
         textAnchor="middle" dominantBaseline="middle"
         fill={hovered ? '#fff' : 'var(--text-body)'} fontSize={16} fontWeight={700}
       >
-        {note}
+        {formatNote(note, isDe ? 'de' : 'es')}
       </text>
       <text
         x={cx + labelR * Math.cos(angle)}

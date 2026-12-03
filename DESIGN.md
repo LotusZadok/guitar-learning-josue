@@ -468,6 +468,9 @@ Esta sección lista deudas que las auditorías y pasadas de resolución identifi
 
 Esta sub-sección lista deudas que **sí** fueron resueltas. Útil para no reabrirlas y para entender el camino de la doctrina.
 
+**Ola 6 de la reunión del 2/12 (2026-12-02): en alemán el Si es H (#31):**
+- ✓ El círculo de tríadas de §1.6 (`TriadNode`, `MasterTriad`, `TriadsSection`) pasa la letra por `formatNote`. En `de.json`, la secuencia de sostenidos termina en H (`t1.s08.sequence`, `t1.s08.tip`), las tónicas con sostenidos dicen H (`t2.s45.observations.0`) y el vii° se cifra H° (`t2.s49.intro_prose`). La B que en alemán es Si♭ (orden de bemoles, Sol menor = G B D) se queda. Pruebas `verify:notacion` y `aleman_h`.
+
 **Ola 4 de la reunión del 2/12 (2026-12-02): textos de 5.3 Modulación (#9, #11, #12, #13):**
 - ✓ La tonización sale de la tonalidad "durante un momento"; `reconocer` define el acorde pivote; el ejemplo "modula un tono arriba" y nombra el Bm como pivote (vi de Sol, ii de La: "un 2-5-1 con un 2 en pivote", 48:25). "Grilla" pasa a "compases" en 5.3 y en el aviso de compás de 5.4 (en alemán, "Raster" a "Takte"). El ejemplo de jazz (#10) sigue pendiente de la pregunta 5. Prueba `textos53`.
 
@@ -798,7 +801,7 @@ Esta sub-sección lista deudas que **sí** fueron resueltas. Útil para no reabr
 - ✓ **Cierra la deuda "§1.6 caja de ejemplos como proceso ordenado"** abierta en la 15ª ola. Nueva primitiva `TriadaProceso` (`primitives/TriadaProceso/`) reemplaza el párrafo estático `Ejemplo: C → omito D → E → omito F → G…`. Presenta la construcción de la tríada como un **proceso paso-a-paso** (6 pasos: tomar tónica → saltar 2ª → tomar 3ra → saltar 4ta → tomar 5ta → resultado), con la misma "onda" que §2.3/§2.4: tira lineal SVG de 5 nodos (lenguaje visual de §1.4/§1.5), panel de pasos con estado activo/pasado, controles `◀ ▶/⏸ ▶▶` + velocidad. **Reutiliza `useProcessAnimation`** (hook de t2, lógica pura, ya respeta `prefers-reduced-motion`).
 - ✓ **Discriminación tomada/saltada sin hue falso:** los nodos *son* notas → usan `--note-*` (uso canónico). "Tomada" = hue + relleno + anillo (`var(--paper)` en la raíz); "saltada" = mismo hue al 22% + tachado + `×`; "pendiente" = `--surface-2` + `--rule`. El rol vive en opacity/tamaño/anillo/tachado, no en un color inventado (mismo precedente que EscalaMayor §6ª ola).
 - ✓ **Audio respeta el principio de la 15ª ola:** pasos 1/3/5 suenan la nota tomada en orden ascendente (tónica más grave, vía `spelledSequenceAscending`); el paso 6 suena la tríada en bloque (traslape deliberado, es acorde). El audio siempre tiene paralelo visual (estado del nodo + paso activo).
-- ✓ Dinámico según tónica global y locale (es/de, B→H en alemán). `TriadasSection` perdió `buildEjemplo`/`exampleRoot` (huérfanos del cambio) y la clase CSS `.ejemplo`.
+- ✓ Dinámico según tónica global y locale (es/de, B→H en alemán). `TriadasSection` perdió `buildEjemplo`/`exampleRoot` (huérfanos del cambio) y la clase CSS `.ejemplo`. (Nota del 2/12/26: el B→H cubría solo `TriadaProceso`; el círculo de tríadas de §1.6, `TriadNode`, `MasterTriad` y `TriadsSection`, pintaba la letra cruda hasta la ola 6 de esa reunión.)
 - ✓ Build + typecheck + lint (src) limpios. Verificado en browser a 375/768/1280: estados idle/tomada/saltada/resultado, sin errores de consola. Anti-checklist 14/14 (inline `style` solo en valores computados en render: opacity/fill del reveal por paso).
 
 **15ª ola — Reunión Josué (2026-07-06): principio de sonido + octava global:**
