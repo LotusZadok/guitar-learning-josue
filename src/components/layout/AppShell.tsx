@@ -1,4 +1,4 @@
-import { Component, type ReactNode } from 'react';
+import { Component, useEffect, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Sidebar from './Sidebar';
@@ -29,6 +29,14 @@ class RenderBoundary extends Component<{ message: string; children: ReactNode },
 export default function AppShell({ children }: AppShellProps) {
   const { pathname } = useLocation();
   const { t } = useTranslation();
+
+  // HashRouter no reinicia el scroll: sin esto, el módulo nuevo abre a la
+  // altura donde quedó el anterior, a veces al fondo (reunión 2/12, #37 y #59).
+  // 'instant': con el scroll-behavior smooth de global.css, la animación se
+  // corta a medio camino cuando el módulo nuevo cambia el alto de la página.
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname]);
 
   return (
     <div className={styles.shell}>

@@ -418,8 +418,25 @@ def prueba_conduccion(b):
             p.cerrar()
 
 
+# --- Navegación -----------------------------------------------------------------
+
+def prueba_navegacion(b):
+    """Reunión 2/12, #37 y #59: cambiar de módulo desde el menú empieza arriba, en la sección x.1."""
+    p = Pagina(b, 't3')
+    p.pg.evaluate('window.scrollTo(0, document.body.scrollHeight)')
+    p.esperar(300)
+    abajo = p.pg.evaluate('window.scrollY')
+    p.tocar(p.pg.locator('nav').get_by_role('button', name=re.compile(r'^T4 ')), 800)
+    y = p.pg.evaluate('window.scrollY')
+    check('T3 abajo, luego T4: la página empieza arriba', abajo > 0 and y == 0, f'scrollY antes {abajo}, después {y}')
+    arriba = p.pg.evaluate("document.getElementById('s-t2-relativas').getBoundingClientRect().top")
+    check('T4: la sección 4.1 queda a la vista', 0 <= arriba < 900, f'top {arriba}')
+    p.cerrar()
+
+
 PRUEBAS = {'lab': prueba_lab, 'sus': prueba_sus, 'compas': prueba_compas, 'tempo': prueba_tempo, 'constructor': prueba_constructor, 't1': prueba_t1,
-           'resumen': prueba_resumen_acordes, 'tritono': prueba_tritono, 'conduccion': prueba_conduccion}
+           'resumen': prueba_resumen_acordes, 'tritono': prueba_tritono, 'conduccion': prueba_conduccion,
+           'navegacion': prueba_navegacion}
 
 if __name__ == '__main__':
     elegidas = [a for a in sys.argv[1:] if a != '--oir'] or list(PRUEBAS)

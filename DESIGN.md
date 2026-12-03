@@ -468,6 +468,9 @@ Esta sección lista deudas que las auditorías y pasadas de resolución identifi
 
 Esta sub-sección lista deudas que **sí** fueron resueltas. Útil para no reabrirlas y para entender el camino de la doctrina.
 
+**Ola 1 de la reunión del 2/12 (2026-12-02): cambiar de módulo empieza arriba (#37, #59):**
+- ✓ `AppShell` reinicia el scroll al cambiar `pathname` con `behavior: 'instant'`. HashRouter no lo hacía y el módulo nuevo abría a la altura del anterior, a veces al fondo. Prueba `navegacion` en `scripts/e2e/pruebas_manuales.py`.
+
 **78ª ola (2026-10-20): §5.4 repetición por compases y loop con flechas (pedido #36, pregunta 12; brief aprobado por el dueño):**
 - ✓ **Fichas ‖: y :‖** en un grupo propio "Repetición" del banco (marcan compases, no cambian acordes). Gesto: ficha → compás; tras ‖: queda armada :‖ ("¿dónde quiere poner el otro?"). También con arrastre y teclado. Un solo tramo; ‖: sola termina en su compás, :‖ sola repite desde el principio, extremos al revés se intercambian.
 - ✓ **En la grilla**, barras de partitura (gruesa, fina y dos puntos) en el borde del compás inicial y final, en `--paper`, sin ámbar; el compás se abre 32px para no tapar casillas. Tocar una barra quita el tramo. Recortar compases ajusta el final o quita el tramo (`ajustarRepeticion`).

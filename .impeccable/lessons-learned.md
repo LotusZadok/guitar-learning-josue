@@ -127,6 +127,10 @@ En `TensionResolucion` la flecha que suena recibía `stroke="var(--amber)"` como
 
 En §2.6 las filas Grado y Acorde quedaban vacías en los pasos 01 y 02, y en el 03 las celdas solo se distinguían como botones al pasar el mouse. Sebastián no supo dónde tocar: "todo tiene que estar explícito, porque es una página educativa". **Regla:** un elemento interactivo se ve como control sin hover (borde de botón y cursor; Sebastián descartó el icono de play por redundante), y un contenido que se habilita en otro paso lo dice en su lugar ("aparecen en 03 Calidades"), no con un hueco. **Pendiente:** `NoteToken` suena al pasar el mouse por encima y no se ve como control (A21, auditoría del sitio).
 
+### `scroll-behavior: smooth` también anima el scroll programático (ola 1, reunión del 2/12)
+
+`global.css` pone `html { scroll-behavior: smooth }`. Un `window.scrollTo(0, 0)` hereda esa animación, y si el contenido cambia de alto mientras anima (un módulo que se monta), queda a medio camino. Para reinicios que no son un gesto del usuario, use `behavior: 'instant'`.
+
 ### Anti-checklist antes de commit
 
 Pasar cada surface por estas preguntas antes de aprobar el cambio:
