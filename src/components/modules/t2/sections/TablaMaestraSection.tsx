@@ -1,27 +1,13 @@
 import { Fragment, useState } from 'react';
-import { formatNote } from '../../../../utils/noteCalculations';
 import { useTranslation } from 'react-i18next';
 import SectionLabel from '../../../shared/SectionLabel';
 import RuleNote from '../../../shared/RuleNote';
 import NoteToken from '../../../shared/NoteToken/NoteToken';
-import type { NoteSpelling } from '../../../../types/music';
 import { TONALIDADES } from '../data/tonalidades';
 import ProcesoView from '../components/ProcesoView';
 
-// Las 17 grafías que NoteToken sabe colorear/reproducir (12 sostenidos + 5
-// bemoles canónicos). Cb/Fb/E♯/B♯ (tonalidades de 6-7 alteraciones) quedan
-// como texto plano: son teóricamente correctas pero fuera del set que el
-// motor de audio/color soporta (ver lessons-learned.md, "Spellings inválidos").
-const VALID_NOTE_SPELLINGS = new Set([
-  'C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B',
-  'Db', 'Eb', 'Gb', 'Ab', 'Bb',
-]);
-
 function NoteOrText({ spelling }: { spelling: string }) {
-  const lang = useTranslation().i18n.language;
-  return VALID_NOTE_SPELLINGS.has(spelling)
-    ? <NoteToken note={spelling as NoteSpelling} />
-    : <span>{formatNote(spelling, lang)}</span>;
+  return <NoteToken note={spelling} />;
 }
 
 import styles from './TablaMaestraSection.module.css';

@@ -5,7 +5,7 @@ import NoteToken from '../../../shared/NoteToken/NoteToken';
 import Prose from '../../../shared/Prose/Prose';
 import EscalaMayor from '../../../primitives/EscalaMayor/EscalaMayor';
 import { useUIStore } from '../../../../stores/useUIStore';
-import { intervalLabel, aAscii, formatNote, majorScaleSpelled, octavasDesdeRaiz } from '../../../../utils/noteCalculations';
+import { intervalLabel, aAscii, majorScaleSpelled, octavasDesdeRaiz } from '../../../../utils/noteCalculations';
 import type { NoteSpelling } from '../../../../types/music';
 import type { ProseSegment } from '../../../../types/prose';
 // Cast tonicAscii (string) to NoteSpelling at the prose boundary.
@@ -14,11 +14,6 @@ import styles from './EscalaMayorSection.module.css';
 // Datos musicales (§1.4): calidades de intervalo por grado (reunión 24/5/26),
 // cifrados universales; el encabezado "Grado" viene de i18n.
 const ESCALA_HEAD_CODES = ['T', '2M', '3M', '4J', '5J', '6M', '7M', '8J'] as const;
-
-const VALID_NOTE_SPELLINGS = new Set([
-  'C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B',
-  'Db', 'Eb', 'Gb', 'Ab', 'Bb',
-]);
 
 export default function EscalaMayorSection() {
   const { t, i18n } = useTranslation();
@@ -80,9 +75,7 @@ export default function EscalaMayorSection() {
               <th scope="row">{isDe ? 'Ton' : 'Nota'}</th>
               {notasRow.map((n, i) => (
                 <td key={i}>
-                  {VALID_NOTE_SPELLINGS.has(n)
-                    ? <NoteToken note={n as NoteSpelling} octave={notasOctavas[i]} />
-                    : <span>{formatNote(n, i18n.language)}</span>}
+                  <NoteToken note={n} octave={notasOctavas[i]} />
                 </td>
               ))}
             </tr>

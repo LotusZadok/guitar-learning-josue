@@ -1,7 +1,7 @@
 // Arnés de verificación de la notación (formatNote y afines).
 // Se corre con `npm run verify:notacion` (node --experimental-strip-types).
 import { readFileSync } from 'node:fs';
-import { formatChordSymbol, formatNote, intervalLabel, intervalMemberFromTonic, nombreNota, pitchClass } from '../src/utils/noteCalculations.ts';
+import { formatChordSymbol, formatNote, intervalLabel, intervalMemberFromTonic, nombreNota, notaCromatica, pitchClass } from '../src/utils/noteCalculations.ts';
 import { BUILDER_17, BUILDER_312, BUILDER_32, BUILDER_33, BUILDER_34, BUILDER_43 } from '../src/components/primitives/AcordesBuilder/configs.ts';
 import { ALL, NOTE_DE } from '../src/data/notes.ts';
 import { check, resumen } from './verify-helpers.ts';
@@ -58,5 +58,11 @@ check('el árbol 4.3 arma el mayor y el aumentado desde la 3M', BUILDER_43.chord
   [['3M 5', 'M', 'major'], ['3M 5a', '+', 'augmented']]);
 check('cifrado del aumentado: C+, en alemán H+ para B', [formatChordSymbol('C+', 'es'), formatChordSymbol('B+', 'de')], ['C+', 'H+']);
 check('la quinta aumentada se rotula 5a / 5Ü', [intervalLabel('5a', 'es'), intervalLabel('5a', 'de')], ['5a', '5Ü']);
+
+console.log('\n· notaCromatica: toda grafía tiene color y sonido (reunión 2/12/26, #22) ·');
+check('Cb, Fb, E#, B# → B, E, F, C', ['Cb', 'Fb', 'E#', 'B#'].map(notaCromatica), ['B', 'E', 'F', 'C']);
+check('dobles: Fx, C##, Bbb, Ebb → G, D, A, D', ['Fx', 'C##', 'Bbb', 'Ebb'].map(notaCromatica), ['G', 'D', 'A', 'D']);
+check('con glifos: C♯, B♭, B♭♭ → C#, A#, A', ['C♯', 'B♭', 'B♭♭'].map(notaCromatica), ['C#', 'A#', 'A']);
+check('las 17 grafías de siempre no cambian', ['C', 'C#', 'Db', 'Eb', 'Gb', 'Ab', 'Bb', 'B'].map(notaCromatica), ['C', 'C#', 'C#', 'D#', 'F#', 'G#', 'A#', 'B']);
 
 resumen();

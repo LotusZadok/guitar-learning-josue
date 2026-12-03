@@ -96,11 +96,6 @@
   transition: color 0.2s ease;
 }
 
-.rawNote {
-  /* Spelling no tokenizable (E♯ / B♯ / dobles accidentales): texto plano. */
-  color: var(--text-body);
-}
-
 /* === Filas Grado / Acorde === */
 
 /* Pasos 01 y 02: aviso de cuándo aparecen, en vez de filas vacías (27/11/26). */

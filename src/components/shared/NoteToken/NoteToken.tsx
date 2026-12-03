@@ -6,61 +6,25 @@ import { useUIStore } from "../../../stores/useUIStore";
 import {
   noteShort,
   noteShortDE,
+  notaCromatica,
   octaveAboveTonic,
   tonicChromatic,
 } from "../../../utils/noteCalculations";
 import { GANANCIA_POR_ROL } from "../../../utils/progresionArmonica";
-import type { NoteSpelling, ChromaticNote } from "../../../types/music";
+import type { ChromaticNote } from "../../../types/music";
 import styles from "./NoteToken.module.css";
 
-// Mapea cada spelling al `data-note` que selecciona el `--note-X` correcto.
-// Bemoles enarmonizan al sostenido (Bb → a-sharp) porque el sistema sólo
-// tiene 12 hues y `--note-a-sharp` cubre la nota cromática A♯/B♭.
-const DATA_NOTE: Record<NoteSpelling, string> = {
-  C: "c",
-  "C#": "c-sharp",
-  D: "d",
-  "D#": "d-sharp",
-  E: "e",
-  F: "f",
-  "F#": "f-sharp",
-  G: "g",
-  "G#": "g-sharp",
-  A: "a",
-  "A#": "a-sharp",
-  B: "b",
-  Db: "c-sharp",
-  Eb: "d-sharp",
-  Gb: "f-sharp",
-  Ab: "g-sharp",
-  Bb: "a-sharp",
-};
-
-// Maps every NoteSpelling to its ChromaticNote (flat spellings → sharp enharmonic)
-const SPELLING_TO_CHROMATIC: Record<NoteSpelling, ChromaticNote> = {
-  C: "C",
-  "C#": "C#",
-  D: "D",
-  "D#": "D#",
-  E: "E",
-  F: "F",
-  "F#": "F#",
-  G: "G",
-  "G#": "G#",
-  A: "A",
-  "A#": "A#",
-  B: "B",
-  Db: "C#",
-  Eb: "D#",
-  Gb: "F#",
-  Ab: "G#",
-  Bb: "A#",
-};
+// `data-note` selecciona el `--note-X` de la clase de altura: el sistema tiene 12
+// hues, así que B♭, A♯ y C♭♭ comparten `a-sharp`, y C♭ va con `b`.
+function dataNoteDe(nota: ChromaticNote): string {
+  return nota.toLowerCase().replace("#", "-sharp");
+}
 
 export type DiatonicRole = "stable" | "medium" | "mediumTense" | "tense";
 
 interface NoteTokenProps {
-  note: NoteSpelling;
+  /** Cualquier grafía: C, F#, Bb, y también Cb, E#, Fx o Bbb (reunión 2/12/26, #22). */
+  note: string;
   /** When provided, overrides the per-note chromatic color with the diatonic function color. */
   diatonicRole?: DiatonicRole;
   /**
@@ -88,8 +52,8 @@ export default function NoteToken({
   const fire = useFireGate();
   const tonic = useUIStore((s) => s.tonic);
   const display = isDe ? noteShortDE(note) : noteShort(note);
-  const dataNote = DATA_NOTE[note];
-  const chromatic = SPELLING_TO_CHROMATIC[note];
+  const chromatic = notaCromatica(note);
+  const dataNote = dataNoteDe(chromatic);
   const isTonic = chromatic === tonicChromatic(tonic);
 
   const handlePlay = () => {

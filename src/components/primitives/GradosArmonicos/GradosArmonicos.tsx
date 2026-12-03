@@ -3,11 +3,11 @@ import { useTranslation } from 'react-i18next';
 import { useAudioEngine } from '../../../hooks/useAudioEngine';
 import { useFireGate } from '../../../hooks/useFireGate';
 import { ALL } from '../../../data/notes';
-import { formatNote, formatChordSymbol, aAscii, gradosQueCambianEnArmonica, harmonicMinorScaleSpelled, majorScaleSpelled, MENOR_ARMONICA, relativeMinorScaleSpelled, spelledSequenceAscending, tonicChromatic } from '../../../utils/noteCalculations';
+import { formatChordSymbol, aAscii, gradosQueCambianEnArmonica, harmonicMinorScaleSpelled, majorScaleSpelled, MENOR_ARMONICA, relativeMinorScaleSpelled, spelledSequenceAscending, tonicChromatic } from '../../../utils/noteCalculations';
 import NoteToken, { type DiatonicRole } from '../../shared/NoteToken/NoteToken';
 import RomanGlyph from '../../shared/RomanGlyph/RomanGlyph';
 import { GANANCIA_POR_ROL } from '../../../utils/progresionArmonica';
-import type { ChromaticNote, NoteSpelling, Tonic } from '../../../types/music';
+import type { ChromaticNote, Tonic } from '../../../types/music';
 import styles from './GradosArmonicos.module.css';
 
 type Step = 1 | 2 | 3 | 4;
@@ -63,14 +63,6 @@ const HARMONIC_ROLE: DiatonicRole[] = [
   'stable',       // vi  — reposo
   'tense',        // vii — tenso
 ];
-
-// 17 spellings cubiertos por NoteToken (12 sostenidos + 5 enarmonías bemol).
-// El método permite tonalidades que producen E♯ / B♯ / dobles accidentales;
-// esos casos caen como texto plano (decisión doctrinal §7).
-const VALID_SPELLINGS: ReadonlySet<string> = new Set([
-  'C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B',
-  'Db', 'Eb', 'Gb', 'Ab', 'Bb',
-]);
 
 const ARPEGGIO_GAP_MS = 220;
 const NOTE_DURATION = 1.4;
@@ -188,9 +180,7 @@ export default function GradosArmonicos({ tonalidad, initialStep = 1, relativeMi
       ? Array.from({ length: 7 }, (_, i) => naturals[(i + 4) % 7])
       : Array.from({ length: 7 }, (_, i) => diatonic[(i + 4) % 7].spelled);
 
-  const escalaRow = diatonic.map((d) => d.spelled);
-
-  // ASCII parallels para decidir tokenización por celda.
+  // Grafías ASCII para NoteToken.
   const tonicaAscii =
     step === 1 ? naturals : diatonic.map((d) => d.ascii);
   const terceraAscii =
@@ -242,7 +232,6 @@ export default function GradosArmonicos({ tonalidad, initialStep = 1, relativeMi
           <tbody>
             <Row
               label={isDe ? 'Tonleiter' : 'Escala'}
-              cells={escalaRow}
               ascii={escalaAscii}
               roles={DEGREE_ROLE}
             />
@@ -321,29 +310,19 @@ function stepLabel(s: Step, isDe: boolean): string {
 
 interface RowProps {
   label: string;
-  cells: string[];
   ascii: string[];
   roles?: DiatonicRole[];
 }
 
-function Row({ label, cells, ascii, roles }: RowProps) {
-  const lang = useTranslation().i18n.language;
+function Row({ label, ascii, roles }: RowProps) {
   return (
     <tr>
       <th scope="row" className={styles.rowLabel}>{label}</th>
-      {cells.map((display, i) => {
-        const a = ascii[i];
-        const tokenizable = VALID_SPELLINGS.has(a);
-        return (
-          <td key={i} className={styles.noteCell}>
-            {tokenizable ? (
-              <NoteToken note={a as NoteSpelling} diatonicRole={roles?.[i]} />
-            ) : (
-              <span className={styles.rawNote}>{formatNote(display, lang)}</span>
-            )}
-          </td>
-        );
-      })}
+      {ascii.map((a, i) => (
+        <td key={i} className={styles.noteCell}>
+          <NoteToken note={a} diatonicRole={roles?.[i]} />
+        </td>
+      ))}
     </tr>
   );
 }
@@ -382,11 +361,7 @@ function TriadaRow({ tonicaRow, tonicaAscii, terceraRow, terceraAscii, quintaRow
             <div className={styles.triadStack}>
               {members.map((m, j) => {
                 const degree = (i + j * 2) % 7;
-                return VALID_SPELLINGS.has(m.ascii) ? (
-                  <NoteToken key={j} note={m.ascii as NoteSpelling} diatonicRole={DEGREE_ROLE[degree]} octave={octaves[j]} />
-                ) : (
-                  <span key={j} className={styles.rawNote}>{formatNote(m.display, isDe ? 'de' : 'es')}</span>
-                );
+                return <NoteToken key={j} note={m.ascii} diatonicRole={DEGREE_ROLE[degree]} octave={octaves[j]} />;
               })}
             </div>
           </td>

@@ -6,7 +6,6 @@ import {
   aAscii,
   chordSpelled,
   formatNote,
-  esNoteSpelling,
   letrasDeTriada,
   otrasGrafias,
   pasoSemitonos,
@@ -56,13 +55,7 @@ interface Paso {
   aclaracion?: ProseSegment;
 }
 
-// Las grafías que NoteToken no conoce (B♭♭, F♭…) van como texto con glifo.
-const fragmentoNota = (grafia: string, lang: string, octave?: number): ProseFragment => {
-  const ascii = aAscii(grafia);
-  return esNoteSpelling(ascii)
-    ? { type: 'note', value: ascii, octave }
-    : { type: 'text', value: formatNote(grafia, lang) };
-};
+const fragmentoNota = (grafia: string, octave?: number): ProseFragment => ({ type: 'note', value: aAscii(grafia), octave });
 
 // Los ProseSegment se aplanan a texto para la región viva: aria-live necesita
 // un cambio de texto real, no un cambio de clase.
@@ -120,11 +113,11 @@ function buildPasoSemitonos(
               ? `Nach der Regel aus Schritt 1 ist der Buchstabe ${formatNote(grafia[0], 'de')}, also ist es `
               : `Por la regla del paso 1, la letra es ${grafia[0]}, entonces es `,
         },
-        fragmentoNota(grafia, locale, llegada.octava),
+        fragmentoNota(grafia, llegada.octava),
         { type: 'text', value: locale === 'de' ? ' (nicht ' : ' (no ' },
         ...otras.flatMap((o, i): ProseFragment[] => [
           ...(i > 0 ? [{ type: 'text', value: '/' } as const] : []),
-          fragmentoNota(o, locale, llegada.octava),
+          fragmentoNota(o, llegada.octava),
         ]),
         { type: 'text', value: ').' },
       ]
@@ -148,7 +141,7 @@ function buildPasoResultado(tonic: Tonic, tipo: ChordType, locale: string): Paso
   const seg: ProseFragment[] = [{ type: 'text', value: prefix }];
   members.forEach((m, i) => {
     if (i > 0) seg.push({ type: 'text', value: ' ' });
-    seg.push(fragmentoNota(m.spelled, locale, m.octave));
+    seg.push(fragmentoNota(m.spelled, m.octave));
   });
   seg.push({ type: 'text', value: suffix });
   return { texto: seg };
@@ -292,7 +285,7 @@ export default function AcordeProceso({ eyebrow }: Props) {
                             {c.notas.map((n, j) => (
                               <Fragment key={n}>
                                 {j > 0 && '/'}
-                                <Prose segment={[fragmentoNota(n, locale, c.octava)]} />
+                                <Prose segment={[fragmentoNota(n, c.octava)]} />
                               </Fragment>
                             ))}
                           </span>

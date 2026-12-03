@@ -264,6 +264,12 @@ export function pitchClass(spelled: string): number {
   return Note.chroma(ascii) ?? 0;
 }
 
+// La nota de color y sonido de cualquier grafía (Cb → B, E# → F, Bbb → A):
+// el sistema tiene 12 colores y 12 alturas, una por clase (reunión 2/12/26, #22).
+export function notaCromatica(spelled: string): ChromaticNote {
+  return ALL[pitchClass(spelled)];
+}
+
 // Ordena una secuencia de notas (por nombre) en alturas ascendentes: la primera
 // es la más grave y cada nota siguiente sube de octava si su clase de altura no
 // es estrictamente mayor que la anterior. Devuelve nombres cromáticos (sharp)

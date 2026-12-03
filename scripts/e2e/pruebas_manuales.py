@@ -24,6 +24,9 @@ import sys
 
 from playwright.sync_api import sync_playwright
 
+# La consola de Windows usa cp1252 y no tiene ♭ ni →.
+sys.stdout.reconfigure(encoding="utf-8")
+
 URL = os.environ.get('E2E_URL', 'http://localhost:5173')
 OIR = '--oir' in sys.argv
 PAUSA_OIR_MS = 2000
@@ -434,9 +437,25 @@ def prueba_navegacion(b):
     p.cerrar()
 
 
+# --- Grafías poco comunes ----------------------------------------------------------
+
+def prueba_grafias(b):
+    """Reunión 2/12, #22: en Sol♭ mayor el Do♭ tiene color y suena, una 4J arriba de la tónica."""
+    p = Pagina(b, 't2', tonic='Gb')
+    s = p.seccion('s-t2-grados')
+    dob = s.locator('[role=button][aria-label="Escuchar C♭"]').first
+    check('§2.6 Sol♭: el Do♭ es una ficha con color', dob.count() == 1 and dob.get_attribute('data-note') == 'b',
+          f'data-note {dob.get_attribute("data-note") if dob.count() else None}')
+    tonica = p.sonido_de(s.locator('[role=button][aria-label="Escuchar G♭"]').first)
+    do_b = p.sonido_de(dob)
+    check('§2.6 Sol♭: el Do♭ suena una 4J arriba del Sol♭', bool(tonica and do_b) and do_b[0] - tonica[0] == 5,
+          f'{nombre(tonica[0]) if tonica else "-"} {nombre(do_b[0]) if do_b else "mudo"}')
+    p.cerrar()
+
+
 PRUEBAS = {'lab': prueba_lab, 'sus': prueba_sus, 'compas': prueba_compas, 'tempo': prueba_tempo, 'constructor': prueba_constructor, 't1': prueba_t1,
            'resumen': prueba_resumen_acordes, 'tritono': prueba_tritono, 'conduccion': prueba_conduccion,
-           'navegacion': prueba_navegacion}
+           'navegacion': prueba_navegacion, 'grafias': prueba_grafias}
 
 if __name__ == '__main__':
     elegidas = [a for a in sys.argv[1:] if a != '--oir'] or list(PRUEBAS)

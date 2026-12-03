@@ -2,6 +2,7 @@ import { useCallback } from "react";
 import { Note } from "tonal";
 import { useUIStore } from "../stores/useUIStore";
 import { instrument } from "../audio";
+import { notaCromatica } from "../utils/noteCalculations";
 import {
   getMasterVolumeNode,
   getAudioContext,
@@ -97,13 +98,16 @@ export const useAudioEngine = () => {
     (noteName: string, octave: number, { duracion: duration = 2.0, ganancia = 1 }: OpcionesNota = {}) => {
       if (useUIStore.getState().audioMuted) return;
       const ctx = getCtx();
-      const ascii = noteName.replace(/♯/g, "#").replace(/♭/g, "b");
+      // La octava de los consumidores es la de la clase de altura (ver
+      // octaveAboveTonic): Cb4 es el Si de la octava 4. Note.freq la leería como
+      // octava de la letra y daría Si3, una octava abajo (reunión 2/12/26, #22).
+      const nota = notaCromatica(noteName);
       // Transpone global: la octava elegida en el selector es el registro base
       // de TODOS los ejemplos. Los consumidores escriben sus octavas asumiendo
       // base 4 (C4); aquí se desplaza todo al registro elegido (default C3 → −1).
       const effectiveOctave =
         octave + (useUIStore.getState().octave - REFERENCE_OCTAVE);
-      const freq = Note.freq(`${ascii}${effectiveOctave}`);
+      const freq = Note.freq(`${nota}${effectiveOctave}`);
       if (!freq) return;
 
       // Nodo por voz: es lo que stopAllNotes() atenúa. El timbre lo pone el
