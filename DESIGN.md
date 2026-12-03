@@ -468,6 +468,9 @@ Esta sección lista deudas que las auditorías y pasadas de resolución identifi
 
 Esta sub-sección lista deudas que **sí** fueron resueltas. Útil para no reabrirlas y para entender el camino de la doctrina.
 
+**Ola 4 de la reunión del 2/12 (2026-12-02): textos de 5.3 Modulación (#9, #11, #12, #13):**
+- ✓ La tonización sale de la tonalidad "durante un momento"; `reconocer` define el acorde pivote; el ejemplo "modula un tono arriba" y nombra el Bm como pivote (vi de Sol, ii de La: "un 2-5-1 con un 2 en pivote", 48:25). "Grilla" pasa a "compases" en 5.3 y en el aviso de compás de 5.4 (en alemán, "Raster" a "Takte"). El ejemplo de jazz (#10) sigue pendiente de la pregunta 5. Prueba `textos53`.
+
 **Ola 2 de la reunión del 2/12 (2026-12-02): notas poco comunes con color y sonido (#22):**
 - ✓ `NoteToken` acepta cualquier grafía; color y tónica salen de `notaCromatica` (`utils/noteCalculations.ts`). Se borraron los cuatro sets de 17 grafías (`GradosArmonicos`, `EscalaMayorSection`, `TablaMaestraSection`, `RelativasMenoresSection`), `esNoteSpelling` en `AcordeProceso` y la clase `.rawNote` de `GradosArmonicos`.
 - ✓ `playNote` resuelve la grafía con `notaCromatica` antes de `Note.freq`: la octava de los consumidores es la de la clase de altura, y `Note.freq('Cb4')` daba Si3, una octava abajo. Prueba `grafias` en `scripts/e2e/pruebas_manuales.py`.

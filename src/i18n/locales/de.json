@@ -156,15 +156,15 @@
     "s53": {
       "label": "5.3 · Modulation",
       "title": "Modulation",
-      "tonizacion": "Tonikalisieren und Modulieren haben etwas gemeinsam: In beiden Fällen verlässt die Musik die Tonart, in der sie war. Der Unterschied liegt darin, was danach geschieht. Bei der Tonikalisierung verlässt die Musik die Tonart für ein oder zwei Akkorde und kehrt dann zurück, wie du in 5.2 gelernt hast.",
+      "tonizacion": "Tonikalisieren und Modulieren haben etwas gemeinsam: In beiden Fällen verlässt die Musik die Tonart, in der sie war. Der Unterschied liegt darin, was danach geschieht. Bei der Tonikalisierung verlässt die Musik die Tonart für einen Moment und kehrt dann zurück, wie du in 5.2 gelernt hast.",
       "resumen": "Bei der Modulation wechselt die Musik in eine andere Tonart und bleibt dort. Von da an ist die Tonika eine andere.",
       "jazz": "Ein Beispiel: In einem Jazzstandard mit vier B-Vorzeichen steht der A-Teil in As-Dur, und der B-Teil moduliert nach Es-Dur; am Ende kehrt das Stück nach As-Dur zurück. Der Tonartwechsel bringt Abwechslung und Überraschung in das Werk.",
       "maneras": "Es gibt verschiedene Arten zu modulieren. Hier lernst du die häufigste: Die neue Tonika wird mit ihrer eigenen Dominante (V7) oder mit einem vollständigen ii-V erreicht, wie bei der Tonikalisierung. Der Unterschied: Nach dieser Kadenz bleibt die Musik in der neuen Tonart.",
-      "reconocer": "Eine Modulation erkennst du an drei Merkmalen: Es erscheinen Akkorde, die nicht zur Ausgangstonart gehören; diese Akkorde ordnen sich um eine neue Tonika, und eine Kadenz bestätigt sie; und die Musik bleibt in der neuen Tonart und kehrt nicht sofort zurück.",
-      "ejemplo": "Hör dir diese Verbindung an: Sie beginnt in G-Dur (I-IV-V) und moduliert über ihr ii-V-I nach A-Dur. Das Raster markiert mit einem Doppelstrich den Takt, in dem die Tonart wechselt.",
+      "reconocer": "Eine Modulation erkennst du an drei Merkmalen: Es erscheinen Akkorde, die nicht zur Ausgangstonart gehören; diese Akkorde ordnen sich um eine neue Tonika, und eine Kadenz bestätigt sie; und die Musik bleibt in der neuen Tonart und kehrt nicht sofort zurück. Außerdem können beide Tonarten gemeinsame Akkorde haben: Ein Akkord, der zu beiden gehört und den Übergang von der einen zur anderen bildet, heißt Pivotakkord.",
+      "ejemplo": "Hör dir diese Verbindung an: Sie beginnt in G-Dur (I-IV-V) und moduliert einen Ganzton höher nach A-Dur, über deren ii-V-I. Hm ist der Pivotakkord: vi in G-Dur und ii in A-Dur. In den Takten markiert ein Doppelstrich, wo die Tonart wechselt.",
       "play": "Die Modulation von G nach A anhören",
       "casilla": "Takt {{compas}}, Schlag {{pulso}}, {{acorde}}",
-      "laboratorio": "Im Harmonielabor (5.4) kannst du modulieren: Wenn du schon Akkorde gesetzt hast und eine andere Tonart wählst, wirst du gefragt, ob du modulieren willst. Was schon steht, bleibt in seiner Tonart, und das Raster markiert, wo sie wechselt."
+      "laboratorio": "Im Harmonielabor (5.4) kannst du modulieren: Wenn du schon Akkorde gesetzt hast und eine andere Tonart wählst, wirst du gefragt, ob du modulieren willst. Was schon steht, bleibt in seiner Tonart, und die Takte markieren, wo sie wechselt."
     },
     "s43": {
       "label": "4.3 · Übermäßige Akkorde",
@@ -243,7 +243,7 @@
       "aviso_cancelar": "So lassen",
       "aviso_limpiar": "Du löschst die gesamte Folge. Das lässt sich nicht rückgängig machen.",
       "aviso_limpiar_si": "Löschen",
-      "aviso_compas": "Wenn du zu {{compas}} wechselst, wird das Raster neu aufgebaut und die Folge gelöscht. Das lässt sich nicht rückgängig machen.",
+      "aviso_compas": "Wenn du zu {{compas}} wechselst, werden die Takte neu aufgebaut und die Folge gelöscht. Das lässt sich nicht rückgängig machen.",
       "aviso_compas_si": "Taktart wechseln"
     }
   },

@@ -89,11 +89,12 @@ def check(prueba, ok, detalle=''):
 
 
 class Pagina:
-    def __init__(self, browser, ruta, tonic=None, octave=None):
+    def __init__(self, browser, ruta, tonic=None, octave=None, idioma='es'):
         self.pg = browser.new_page(viewport={'width': 1400, 'height': 900})
         self.errores = []
         self.pg.on('pageerror', lambda e: self.errores.append(str(e)))
         self.pg.add_init_script("localStorage.setItem('site-unlocked','true')")
+        self.pg.add_init_script(f"localStorage.setItem('i18nextLng','{idioma}')")
         self.pg.goto(f'{URL}/#/{ruta}')
         self.pg.wait_for_timeout(2000)
         self.pg.evaluate(PREPARAR, {'tonic': tonic, 'octave': octave, 'oir': OIR})
@@ -453,9 +454,24 @@ def prueba_grafias(b):
     p.cerrar()
 
 
+
+# --- Textos ---------------------------------------------------------------------------
+
+def prueba_textos_53(b):
+    """Reunión 2/12, #9, #11, #12 y #13: textos de 5.3 Modulación en es y de."""
+    for idioma, pivote, tono, prohibidas in [('es', 'acorde pivote', 'un tono arriba', ['grilla', 'uno o dos acordes']),
+                                              ('de', 'Pivotakkord', 'Ganzton höher', ['Raster', 'ein oder zwei Akkorde'])]:
+        p = Pagina(b, 't5', idioma=idioma)
+        texto = p.seccion('s-t5-modulacion').inner_text()
+        check(f'5.3 ({idioma}): explica el acorde pivote y modula un tono arriba', pivote in texto and tono in texto)
+        check(f'5.3 ({idioma}): sin {prohibidas}', not any(x in texto for x in prohibidas))
+        p.cerrar()
+
+
 PRUEBAS = {'lab': prueba_lab, 'sus': prueba_sus, 'compas': prueba_compas, 'tempo': prueba_tempo, 'constructor': prueba_constructor, 't1': prueba_t1,
            'resumen': prueba_resumen_acordes, 'tritono': prueba_tritono, 'conduccion': prueba_conduccion,
-           'navegacion': prueba_navegacion, 'grafias': prueba_grafias}
+           'navegacion': prueba_navegacion, 'grafias': prueba_grafias,
+           'textos53': prueba_textos_53}
 
 if __name__ == '__main__':
     elegidas = [a for a in sys.argv[1:] if a != '--oir'] or list(PRUEBAS)

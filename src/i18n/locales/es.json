@@ -154,15 +154,15 @@
     "s53": {
       "label": "5.3 · Modulación",
       "title": "Modulación",
-      "tonizacion": "Tonizar y modular tienen algo en común: en los dos casos la música deja la tonalidad en la que estaba. La diferencia está en lo que ocurre después. En la tonización, la música sale de la tonalidad durante uno o dos acordes y regresa a ella, como estudiaste en 5.2.",
+      "tonizacion": "Tonizar y modular tienen algo en común: en los dos casos la música deja la tonalidad en la que estaba. La diferencia está en lo que ocurre después. En la tonización, la música sale de la tonalidad durante un momento y regresa a ella, como estudiaste en 5.2.",
       "resumen": "En la modulación, la música pasa a otra tonalidad y permanece en ella. Desde ese punto, la tónica es otra.",
       "jazz": "Por ejemplo, en un estándar de jazz con cuatro bemoles en la armadura, la sección A está en La♭ mayor y la sección B modula a Mi♭ mayor; al final, la pieza regresa a La♭. El cambio de tonalidad le da variedad y sorpresa a la obra.",
       "maneras": "Existen varias maneras de modular. Aquí se estudia la más común: llegar a la nueva tónica con su propia dominante (V7) o con un ii-V completo, como en la tonización. La diferencia es que, después de esa cadencia, la música continúa en la nueva tonalidad.",
-      "reconocer": "Una modulación se reconoce por tres rasgos: aparecen acordes que no pertenecen a la tonalidad de partida; esos acordes se ordenan alrededor de una nueva tónica, y una cadencia la confirma; y la música se mantiene en la nueva tonalidad, sin regresar de inmediato.",
-      "ejemplo": "Escucha esta progresión: comienza en Sol mayor (I-IV-V: G, C, D) y modula a La mayor mediante su ii-V-I (Bm, E7, A). En la grilla, la doble barra marca el compás donde cambia la tonalidad.",
+      "reconocer": "Una modulación se reconoce por tres rasgos: aparecen acordes que no pertenecen a la tonalidad de partida; esos acordes se ordenan alrededor de una nueva tónica, y una cadencia la confirma; y la música se mantiene en la nueva tonalidad, sin regresar de inmediato. Además, las dos tonalidades pueden tener acordes en común: un acorde que pertenece a ambas y se usa para pasar de una a la otra se llama acorde pivote.",
+      "ejemplo": "Escucha esta progresión: comienza en Sol mayor (I-IV-V: G, C, D) y modula un tono arriba, a La mayor, mediante su ii-V-I (Bm, E7, A). El Bm es el acorde pivote: es el vi de Sol mayor y el ii de La mayor. En los compases, la doble barra marca dónde cambia la tonalidad.",
       "play": "Escuchar la modulación de Sol a La",
       "casilla": "Compás {{compas}}, pulso {{pulso}}, {{acorde}}",
-      "laboratorio": "En el Laboratorio de armonía (5.4) puedes modular: si ya colocaste acordes y eliges otra tonalidad, se te pregunta si quieres modular. Lo que ya pusiste queda en su tonalidad y la grilla marca dónde cambió."
+      "laboratorio": "En el Laboratorio de armonía (5.4) puedes modular: si ya colocaste acordes y eliges otra tonalidad, se te pregunta si quieres modular. Lo que ya pusiste queda en su tonalidad y los compases marcan dónde cambió."
     },
     "s43": {
       "label": "4.3 · Acordes aumentados",
@@ -241,7 +241,7 @@
       "aviso_cancelar": "Dejarlo así",
       "aviso_limpiar": "Vas a borrar la progresión entera. No se puede deshacer.",
       "aviso_limpiar_si": "Borrar",
-      "aviso_compas": "Si cambias a {{compas}}, la grilla se rearma y se borra la progresión. No se puede deshacer.",
+      "aviso_compas": "Si cambias a {{compas}}, los compases se rearman y se borra la progresión. No se puede deshacer.",
       "aviso_compas_si": "Cambiar el compás"
     }
   },
