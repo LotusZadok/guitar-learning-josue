@@ -55,7 +55,10 @@ check('T + 3M + 5a: Do = C E G♯, Mi♭ = E♭ G B, Fa♯ = F♯ A♯ Cx, Si = 
   [aumentado('C'), aumentado('Eb'), aumentado('F#'), aumentado('B')],
   [['C', 'E', 'G♯'], ['E♭', 'G', 'B'], ['F♯', 'A♯', 'Cx'], ['B', 'D♯', 'Fx']]);
 check('el árbol 4.3 arma el mayor y el aumentado desde la 3M', BUILDER_43.chords.map((c) => [c.path.join(' '), c.cifrado, c.calidad]),
-  [['3M 5', 'M', 'major'], ['3M 5a', '+', 'augmented']]);
+  [['3M 5', '', 'major'], ['3M 5a', '+', 'augmented']]);
+check('el mayor se cifra solo con la letra, sin M (reunión 2/12/26, #3)',
+  [BUILDER_17, BUILDER_312, BUILDER_32, BUILDER_33, BUILDER_34, BUILDER_43].flatMap((b) => b.chords).filter((c) => c.calidad === 'major').map((c) => c.cifrado),
+  ['', '', '', '']);
 check('cifrado del aumentado: C+, en alemán H+ para B', [formatChordSymbol('C+', 'es'), formatChordSymbol('B+', 'de')], ['C+', 'H+']);
 check('la quinta aumentada se rotula 5a / 5Ü', [intervalLabel('5a', 'es'), intervalLabel('5a', 'de')], ['5a', '5Ü']);
 

@@ -62,7 +62,7 @@ export const BUILDER_17: BuilderConfig = {
   chords: [
     { path: ['3m', '5'], calidad: 'minor', cifrado: 'm' },
     { path: ['3m', '5d'], calidad: 'diminished', cifrado: '°' },
-    { path: ['3M', '5'], calidad: 'major', cifrado: 'M' },
+    { path: ['3M', '5'], calidad: 'major', cifrado: '' },
   ],
 };
 
@@ -81,7 +81,7 @@ export const BUILDER_312: BuilderConfig = {
   ],
   chords: [
     { path: ['3m', '5'], calidad: 'minor', cifrado: 'm' },
-    { path: ['3M', '5'], calidad: 'major', cifrado: 'M' },
+    { path: ['3M', '5'], calidad: 'major', cifrado: '' },
     { path: ['3m', '5', '7m'], calidad: 'minor7', cifrado: 'm7' },
     { path: ['3M', '5', '7M'], calidad: 'major7', cifrado: 'maj7' },
     { path: ['3M', '5', '7m'], calidad: 'dominant7', cifrado: '7' },
@@ -131,7 +131,7 @@ export const BUILDER_34: BuilderConfig = {
     { path: ['2', '5'], calidad: 'sus2', cifrado: 'sus2' },
     { path: ['3m', '5'], calidad: 'minor', cifrado: 'm' },
     { path: ['3m', '5d'], calidad: 'diminished', cifrado: '°' },
-    { path: ['3M', '5'], calidad: 'major', cifrado: 'M' },
+    { path: ['3M', '5'], calidad: 'major', cifrado: '' },
     { path: ['4', '5'], calidad: 'sus4', cifrado: 'sus4' },
     { path: ['3m', '5', '7m'], calidad: 'minor7', cifrado: 'm7' },
     { path: ['3M', '5', '7M'], calidad: 'major7', cifrado: 'maj7' },
@@ -177,7 +177,7 @@ export const BUILDER_43: BuilderConfig = {
     { role: '5', number: 5, quality: 'P', x: 385, y: 208, level: 2 },
   ],
   chords: [
-    { path: ['3M', '5'], calidad: 'major', cifrado: 'M' },
+    { path: ['3M', '5'], calidad: 'major', cifrado: '' },
     { path: ['3M', '5a'], calidad: 'augmented', cifrado: '+' },
   ],
 };

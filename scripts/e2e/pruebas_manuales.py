@@ -525,11 +525,27 @@ def prueba_i7_menor(b):
     p.cerrar()
 
 
+
+def prueba_mayor_sin_m(b):
+    """Reunión 2/12, #3: el acorde mayor se cifra solo con la letra (C, no CM)."""
+    p = Pagina(b, 't5', tonic='C')
+    s = p.seccion('s-t3-constructor-completo')
+    for prefijo in ('3M · ', '5 · '):
+        nodo = next(n for n in s.locator('g[role=button]').all() if n.get_attribute('aria-label').startswith(prefijo))
+        p.tocar(nodo, 300)
+    lectura = s.locator('[role=status]').inner_text()
+    check('§5.1 3M → 5: el cifrado es C, sin M', lectura.split(chr(10))[0].startswith('C') and 'CM' not in lectura, lectura.split(chr(10))[0])
+    marcada = s.locator('li[aria-current=true]')
+    check('§5.1: la fila del mayor queda marcada y dice C', marcada.count() == 1 and marcada.inner_text().split(chr(10))[0].strip() == 'C',
+          marcada.inner_text().replace(chr(10), ' ') if marcada.count() else 'ninguna')
+    p.cerrar()
+
+
 PRUEBAS = {'lab': prueba_lab, 'sus': prueba_sus, 'compas': prueba_compas, 'tempo': prueba_tempo, 'constructor': prueba_constructor, 't1': prueba_t1,
            'resumen': prueba_resumen_acordes, 'tritono': prueba_tritono, 'conduccion': prueba_conduccion,
            'navegacion': prueba_navegacion, 'grafias': prueba_grafias,
            'textos53': prueba_textos_53, 'aleman_h': prueba_aleman_h,
-           'tabla_grados': prueba_tabla_grados, 'i7_menor': prueba_i7_menor}
+           'tabla_grados': prueba_tabla_grados, 'i7_menor': prueba_i7_menor, 'mayor_sin_m': prueba_mayor_sin_m}
 
 if __name__ == '__main__':
     elegidas = [a for a in sys.argv[1:] if a != '--oir'] or list(PRUEBAS)
